@@ -1,0 +1,49 @@
+# S3bench 专项压力测试场景（v1，2026-11-29）
+# 在 S1 fitted 网络上重定义漏洞真值和文档漂移，专门放大 S2a/S2b 暴露的三个问题；其余设定与 S2b 相同。
+version: 1
+seed: 20261129
+observe_config: S2a/config/observe_v1.yaml   # O/D/C 的观测模型沿用 S2a（随机缺口 v=0.6）
+mask: random
+level: 0.6
+
+vuln_truth:
+  neglect_beta: [1.0, 3.0]        # 每个网络、每个角色"疏于打补丁"的比例 q_r ~ Beta(a, b)，均值 0.25
+  p_cve_exploitable: 0.35          # 每个网络里每个 CVE 在本网络配置下可利用的概率（同网络主机共享）
+  p_neglected: 0.6                # 疏于管理的主机上，可利用 CVE 的候选为真的概率
+  p_managed: 0.005                # 管理良好的主机上的同一概率
+  inventory_flag: {neglected: 0.7, managed: 0.15}   # 资产清单"补丁过期"标记为 1 的概率（有噪声的见证）
+
+drift:
+  shadow_endpoint_rate: 0.40      # 真实可达的端点整个不进文档的比例（影子规则）
+  stale_endpoint_rate: 0.40       # 端点在文档里被多写开放给若干安全区的比例（过期文档）
+  stale_max_zones: 3
+  stale_internet_prob: 0.40       # 过期文档同时写成对外网开放的概率
+
+templates: [ait, attackbed]
+tiers: [25, 50, 100]
+networks:
+  train: {25: 60, 50: 50, 100: 30}
+  calibration: {25: 60, 50: 60, 100: 40}
+  test: {25: 40, 50: 40, 100: 25}
+max_train_rows_per_network: 20000
+scorers: [gbdt_witness, gbdt_fact, template]
+gbdt:
+  max_iter: 300
+  learning_rate: 0.08
+  max_leaf_nodes: 31
+  min_samples_leaf: 40
+  l2_regularization: 1.0
+
+upper_fractions: [0.0, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.85, 1.0]
+lower_d_fractions: [0.0, 0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 1.0]
+lower_c_fractions: [0.005, 0.01, 0.02, 0.05]
+
+epsilon_miss: 0.1
+epsilon_excess: 0.1
+epsilon_low: 0.1
+alpha: 0.1
+crc_fraction: 0.6                 # 校准集里做 CRC 的比例，其余做多报检查（S2b 用 0.7，检查份太小）
+epsilon_sweep: [0.05, 0.1, 0.15, 0.2, 0.3, 0.4]
+resplits: 200
+
+output_dir: generate_network/s3bench
