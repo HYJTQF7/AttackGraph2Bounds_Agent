@@ -1,0 +1,48 @@
+# S2b 早期训练与校准的默认设定（v1，2026-11-28）
+# 术语与研究计划 v4 的 M3 一致：
+#   G_up(τ)   = O ∪ D ∪ {f ∈ C : s(f) ≥ τ}
+#   G_low(λ)  = O ∪ {f ∈ D : s(f) ≥ τ_low^D} ∪ {f ∈ C : s(f) ≥ τ_low^C}
+# 这一版是研究计划 5.4 的"主对照"（事实级 CRC）：分数只看单条事实的特征，不用见证结构（M1/M2 留到后面）；
+# 也不做溯因强制（M3 的 (i)）。
+# 目标（goal）取"被拿下的内部主机"（execCode 任意权限），两个攻击场景合在一起算网络级损失。
+
+version: 1
+observe_config: configs/observation/observe_v1.yaml   # O/D/C 的构造沿用 S2a
+mask: random
+level: 0.6
+
+templates: [ait, attackbed]
+tiers: [25, 50, 100, 200]
+# 每个模板、每档从 S1 的 train / calibration / test 划分里各取前 N 个（按编号；整个网络为单位，互不重叠）
+networks:
+  train: {25: 60, 50: 60, 100: 40, 200: 20}
+  calibration: {25: 50, 50: 50, 100: 50, 200: 15}
+  test: {25: 50, 50: 50, 100: 50, 200: 15}
+max_train_rows_per_network: 20000      # 训练时每个网络最多抽这么多行（C 里的真事实、D 里的假事实全部保留）
+seed: 20261128
+
+scorers: [gbdt, template]              # gbdt：事实级特征的 GBDT；template：只看模板的频率基线
+gbdt:
+  max_iter: 300
+  learning_rate: 0.08
+  max_leaf_nodes: 31
+  min_samples_leaf: 40
+  l2_regularization: 1.0
+
+# 阈值网格（按训练集分数的分位数定，网格固定后才看校准集）：
+#   上界：C 里按分数从高到低放行的比例（0 = 按文档的图 O ∪ D，1 = 全放行）
+upper_fractions: [0.0, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7, 1.0]
+#   下界：先按分数放行 D 的比例，D 全放行后再放行 C 的比例（一条单调的路径 λ，CRC 在这条路径上选点）
+lower_d_fractions: [0.0, 0.5, 0.8, 0.9, 0.95, 0.98, 1.0]
+lower_c_fractions: [0.001, 0.005, 0.01, 0.02, 0.05, 0.1]
+
+# CRC 的风险目标（ε1 上界漏报、ε2 上界多报、ε3 下界出错），总水平 α 按 α/3 分给三项
+epsilon_miss: 0.1
+epsilon_excess: 0.1
+epsilon_low: 0.1
+alpha: 0.1
+# 图 4 扫描的风险目标
+epsilon_sweep: [0.02, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5]
+resplits: 200                          # 图 4：把校准集和测试集合并后随机重分的次数
+
+output_dir: generate_network/s2b
