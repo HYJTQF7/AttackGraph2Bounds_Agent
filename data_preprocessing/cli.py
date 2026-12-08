@@ -42,11 +42,6 @@ def main() -> int:
     prepared.add_argument('--replace',action='store_true',help='替换指定的公共processed子目录，允许更新共享漏洞配置；不备份')
     verified=sub.add_parser('verify',help='只读检查已有公共冻结输入')
     verified.add_argument('--prepared',type=Path)
-    gnn=sub.add_parser('gnn',help='按CNS流程生成完整窗口数据库，复用冻结漏洞，不划分数据集或训练')
-    gnn.add_argument('--prepared',type=Path,help='默认data/ait/processed/current')
-    gnn.add_argument('--output',type=Path,help='默认data/ait_gnn，仅允许该目录或其子目录')
-    gnn.add_argument('--window-minutes',type=int,default=30)
-    gnn.add_argument('--replace',action='store_true',help='明确重建本生成器的既有结果，不备份')
     labels=sub.add_parser('derived-fact',help='更新MulVAL规则头参数CSV及data/derived_fact_schema.yaml绑定规范')
     labels.add_argument('--rules',type=Path,help='默认MulVAL/upstream/kb/interaction_rules.P')
     labels.add_argument('--binding-spec',type=Path,help='可选人工参数规范，默认data_preprocessing/mulval_binding_spec.yaml')
@@ -74,12 +69,6 @@ def main() -> int:
                        reachability=args.reachability,attacker=args.attacker_host,start=args.start,end=args.end,
                        hosts=args.hosts,include_host_logs=args.include_host_logs,include_incomplete=args.include_incomplete,
                        configuration_time=args.configuration_time,replace=args.replace)
-    elif args.stage=='gnn':
-        from .ait_gnn import generate_ait_gnn
-        source=args.prepared or project/'data/ait/processed/current'
-        output=args.output or project/'data/ait_gnn'
-        print(f'CNS完整输入数据库将保存到：{output}\n仅生成数据；不划分train/validation/test，不运行推理或训练。',flush=True)
-        result=generate_ait_gnn(project,source,output,window_minutes=args.window_minutes,replace=args.replace)
     elif args.stage=='derived-fact':
         from .derived_fact import generate_derived_fact_csv
         source=args.rules or project/'MulVAL/upstream/kb/interaction_rules.P'

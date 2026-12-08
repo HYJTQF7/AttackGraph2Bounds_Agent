@@ -1,17 +1,5 @@
 公共数据前处理
 
-拓扑驱动的NetFlow分区（2026-11-12）
-topology_partitions.py核查已有配置状态、系统日志与VPN绑定，完整读取三份NetFlow源CSV。
-物理拓扑默认只按有证据的结构/规则变化切分，流量变化不等于拓扑变化。
-scan_partitioned_flows返回按流开始时间划分的左闭右开区间观测，以及每条原始行的分区归属。
-完整来源行号索引和摘要嵌入MulVAL新入口生成的GraphML，不另存CSV或改写原30分钟CNS。
-在读取GraphML后，可用以下方法重放任意一个新分区的原始数据：
-  partition = json.loads(graph.graph['flow_partition_json'])
-  rows = iter_partition_rows(project_path, partition)
-iter_partition_rows(project: Path, partition: dict)返回(源文件str, 原行号int, 原记录dict)生成器，
-先核对源文件SHA256，再按行号读取；不同时间区间不混用数据。
-单元检查覆盖拓扑变更的精确边界、非拓扑更新不切分、VPN会话的左闭右开边界与来源重放。
-
 原始AIT证据补全（2026-11-12）
 ait_evidence.py从现有gather中的facts.json/passwd及配套员工部署任务提取账户绑定、
 服务进程身份和明确的0600文件权限声明。每项保留原文件、字段/行号与SHA256；不复制密码或密钥。
@@ -24,23 +12,6 @@ root监听记录不表示已经root登录或证实漏洞利用成功。OpenVPN�
 不补造competent/inCompetent、恶意浏览、NFS、依赖关系或新CVE。
 collect_ait_evidence(project)返回公共bundle；bind_ait_evidence(snapshot,bundle)绑定到稳定主机ID。
 build_binding_views识别snapshot.evidence_bindings，原CNS数据库不因此被改写。
-
-在VS Code终端执行证据补全、覆盖对比与vulExists验证：
-cd "/home/hongyi/桌面/Incremental_AttackGraph_Hypergame"
-"/home/hongyi/下载/.venv/bin/python" -B -u MulVAL/validate_ait_coverage.py
-默认使用现有冻结10%漏洞配置；只做整个时段的覆盖诊断，不生成192张图或训练。
-结果仅写data/ait/inference_coverage/下的evidence_facts.jsonl、report.json和README.txt。
-重复运行追加--replace，只替换这三个结果，不备份。可用--windows 0只检查第一个窗口。
---vulnerabilities candidates仅将已有全候选库作为独立分析输入，不修改或重抽冻结分配。
-报告区分：vulExists/5这一种结构、利用方式×影响的语义组合、原规则中三条生成路径。
-三条路径为CVE三元组+属性、bugHyp假设、dependsOn库传播；缺少原始证据的后两项不强行触发。
-验证会逐项检查候选来源、主机快照摘要、包/应用版本或正在运行的内核版本，
-对已选漏洞重放本地OVAL定义和版本见证或NVD/CPE匹配依据，不遍历纳入新CVE。
-再用原始XSB规则独立重建/5集合，检查缺失与新增项；不声称已扫描确证实际可利用性。
-推理结果计数与输入vulExists条数分别报告，避免将输入漏洞误当已触发攻击结论。
-2026-11-12已运行验证入口并通过：原始证据补全后主诊断触发6类，vulExists另行重建验证。
-账户30、去重服务120、文件权限4逐条确认已导出；冻结1134条漏洞未改变。
-当前数量与验证口径见data/ait/inference_coverage/report.json和README.txt；已有逐窗图未重建。
 
 一、正式位置
 公共前处理代码统一在项目根目录data_preprocessing/，替代原ait_preprocessing/。
@@ -123,61 +94,6 @@ test_pipeline.py、test_matching.py是回归检查代码，本次未执行。
 ProxyPass只记录应用转发，不展开为任意后端网络访问。
 端口投影不完整表达URL、域名、监听地址差异；root监听父进程不代表利用后的root权限。
 官方ThreatWeaver/MulVAL实现、规则、原始数据和历史实验结果不改动。
-
-八、Canonical Network State 完整GNN输入数据库
-依据项目根目录CNS_Workflow.docx；本次只编写代码，尚未运行生成器。
-已有222827条TCP/UDP完成流，2022-01-21至01-25共96小时；UTC半小时切窗为192个，均有记录。
-现有窗口最少201条、最多3242条；未包含tcp_nocomplete.csv，时间可切窗不等于攻击监督标签已经齐全。
-
-在VS Code终端中启动（无需重新prepare/match）：
-cd "/home/hongyi/桌面/Incremental_AttackGraph_Hypergame"
-"/home/hongyi/下载/.venv/bin/python" -B -u -m data_preprocessing gnn --window-minutes 30
-
-输出仅在上述命令运行后保存到data/ait_gnn/：
-cns.sqlite：完整主数据集；公共状态只存一份，每窗口保存当前观测，读取时关联成完整CNS。
-window_metrics.csv：逐窗口行数、关系数、主机覆盖率、未知端点和快照策略冲突。
-manifest.json：输入/代码摘要、时间范围、特征定义、冻结分配配置和运行验收结果。
-README.txt：读取示例和解释；没有逐窗口重复文件，没有输入备份。
-重复生成同一目录须显式追加--replace；只替换此生成器的结果，不备份、不更改原始数据。
-
-代码职责：
-ait_gnn.py：来源核验、窗口规划、数据库生成、逐窗口结构验收。
-cns_state.py：主机/服务/子网、三值可达性、冻结漏洞、VPN时间区间及来源证据。
-cns_flow.py：原始CSV按source+line与已处理事件逐条核对，规范化五元组、去除全字段完全相同的行、窗口聚合。
-cns_graph.py：只读还原完整CNS、输出GNN所用x与edge_index等普通Python数组。
-CLI：python -m data_preprocessing gnn；不直接用python data_preprocessing/ait_gnn.py启动。
-
-数据库按[start,end)切窗，依据TCP first/UDP c_first_abs，整数微秒，UTC固定对齐半点。
-同一(src_host,dst_host,protocol,dst_port)在每个窗口内聚合，保留源端口集合、计数、首次/末次记录时间和全部原始引用。
-重复通信五元组不会被误删。raw_records保留完整原始字段和去重引用；原始label/role只作追溯，不进入GNN。
-split和y均为None；不会提前执行文档中的train/validation/test划分。
-静态配置沿用initial离线回顾假设；采集快照及后续CVE知识不能声称是2022年当时已知的完整真实状态。
-IP—Host映射保留未知/广播/组播/回环端点；隧道快照地址不固化，依据VPN分配/超时日志还原时间区间。
-服务只由已保存监听/应用配置提供，未知run_as为None；不将root父进程当利用后的权限。
-漏洞复用data/vulnerability_facts.jsonl及其摘要，不重抽；Host+Program未绑定服务则matched_service=None。
-观测通信、配置allow/deny/unknown分别表达；直接读配置判定，不使用observed模式的hacl代替许可。
-routes保留快照中的直连网段和明确默认网关；无法还原完整端到端路径时path=None。
-IPv4单防火墙子集之外的路由及VPN策略保持unknown。
-服务绑定缺失、部署图角色未自动核实等限制在manifest及每项证据中保留；不编造角色、端口和路径。
-
-GNN读取示例（后续训练代码中使用）：
-from pathlib import Path
-from data_preprocessing.cns_graph import load_canonical_window, load_gnn_window
-path = Path("data/ait_gnn/cns.sqlite")
-snapshot = load_canonical_window(path, 0)
-graph = load_gnn_window(path, 0)
-graph["nodes"]中的host/subnet/vulnerability保留node_ids、x、global_index。
-服务作为host属性保留在snapshot，未拆为独立服务节点。
-graph["edges"]分别提供observed、access_allow、access_deny、access_unknown、member_of、has_vulnerability等关系。
-edge_index使用当前窗口各节点类型的局部索引；global_index只用于跨窗口追踪身份，不能作为连续数值输入。
-没有需要拟合的全数据词表或scaler；仅固定协议语义、端口/65535、时间比例、log1p计数等。
-程序/CVE文本及证据保留在CNS中，后续有train划分后再拟合其文本/类别编码器。
-完整流量字节/包统计可能跨窗口，仅作附加统计，默认GNN特征不使用，避免当作窗口内实时统计。
-这是网络状态输入图，并非已推导的攻击图；data/derived_fact.csv也不是每窗口的攻击标签。
-
-运行时检查包括来源SHA256、SQLite完整性、原始/已处理逐条对齐、窗口记录数守恒、冻结漏洞数、
-服务与漏洞引用、边索引范围和特征有限值；通过与否写在manifest.validation中。
-这些检查验证数据结构和转换一致性，不能替代真实网络策略、漏洞扫描或攻击结果的独立确证。
 
 九、Decoder使用规则头和Data Bindings
 data/derived_fact.csv是谓词类型/参数表，不是MulVAL推理结果。

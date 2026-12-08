@@ -58,13 +58,6 @@ Ait_s1_run.py：从原始AIT提取事实并逐窗建图，结果在result/AITtes
   --detailed-output可显式导出逐行审计、累计.P、逐事实耗时和多种图格式。
   保留逐窗p50/p95/p99及总计时；性能重复实验不自动复制基础数据库。
 
-S1_incremental/run_incremental.py：复用旧S1冻结输入，重放3个36小时阶段并画增量图。
-  默认新结果在result/AITtest/S1_incremental/<时间戳>/。
-  保存P1/P2/P3、两组局部图、三阶段指标和10条可追溯日志。
-  原始10条日志统一保存在logs10/records.jsonl，不额外复制到raw_lines.txt。
-  phase_totals.json已省去；指标保存在phase_metrics.csv和总summary.json。
-S1_incremental/build_report.py：由你显式运行后生成Word，不重新建图。
-  新结果使用 --directory 指定对应时间戳目录；旧结果默认位置仍可读取。
 
 run_ait_experiments.py：共享冻结输入、独立进程重复测量，结果在result/AITtest/performance/。
   每次保留正式参数和指标，成功后删除临时worker启动配置。
