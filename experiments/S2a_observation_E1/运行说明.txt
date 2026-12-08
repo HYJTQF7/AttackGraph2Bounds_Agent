@@ -1,0 +1,70 @@
+S2a 观测模型与 E1（动机实验）：从 S1 的网络到图 1–3
+更新日期：2026-11-28
+
+目的
+  按研究计划 v4 的设定，从 S1 的真值 T（F*）构造防守方手里的三类事实，求三张攻击图，回答"只用看到的事实漏掉多少、全放行又多出多少"。
+  O  已证实事实（都是真的）
+  D  有文档但没核实的事实（可能是错的）
+  C  候选的未观测事实（在已知主机、服务端点和版本匹配上枚举出来）
+  只看到的图 closure(O)；按文档的图 closure(O ∪ D)（传统 MulVAL 做法）；全放行 closure(O ∪ D ∪ C)；真值 closure(T)。
+  推导全部用 a2b/derivation/fixpoint.py 的规则最小模型，口径与 S1 的 M(F*) 相同（第 1 步会逐个核对，差异应为 0）。
+
+文件
+  configs/observation/observe_v1.yaml  观测设定：遮挡哪些事实、两种遮挡方式、观测强度、选哪些网络、输出目录
+  （公共库已移到 a2b/observation/observe.py：文档化可达、枚举可达、漏洞候选、O/D/C；最小模型在 a2b/derivation/engine.py）
+  step1_observe_e1.py     第 1 步：选网络、构造 O/D/C、求四张图、写统计结果
+  step2_figures.py        第 2 步：画图 1–3
+
+观测设定（默认值，未按真实数据拟合；展示时标"默认参数"，图 2 给出敏感性）
+  遮挡的事实类别：可达（hacl）、漏洞（vulExists）、服务（networkServiceInfo）。其余事实视为资产清单里已知且正确，直接进入 O。
+  随机缺口：每条真实可达条目以概率 v 出现在流量日志里；每台主机以概率 v 做过认证扫描。
+  探针覆盖缺口：每台主机以概率 v 装有探针；只有目的主机有探针（或目的是外网）时，可达条目才可能被看到（概率 0.9）；有探针的主机做过认证扫描。
+  扫描过的主机：真实漏洞进入 O，按版本匹配出来的假候选被排除；没扫描的主机：全部版本匹配候选（真的和假的）进入 C。
+  服务：扫描过的主机进入 O，其余按资产清单进入 D。
+  可达的 D：按文档化规则（误配置注入之前）算出、但没被看到的可达关系；"文档里有、实际没实现"的误配置在这里是假的。
+  可达的 C：已知主机 × 服务端点的全部组合中不在 O ∪ D 里的部分；"文档外新增"的误配置只能靠 C 补回。
+  观测强度：默认 v = 0.6（图 1、图 3）；扫描 v = 0.3、0.6、0.9（图 2）。
+
+选哪些网络
+  统计：每个模板（ait、attackbed）、每档（25、50、100、200 台）test 划分的前 20 个网络。
+  展示：模板 ait 每档 1 个 test 网络，取外部场景真实被拿下比例最接近该档中位数的那个（图 1 用 4 个，图 3 用 50 台那个）。
+
+运行顺序（都在项目根目录下执行）
+  cd "/home/hongyi/桌面/Incremental_AttackGraph_Hypergame"
+
+  1. 先只跑 4 个展示网络，确认流程（预计几分钟到十几分钟，200 台的网络最慢）：
+     PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u experiments/S2a_observation_E1/step1_observe_e1.py --showcase-only
+     结束时打印的 must_be_zero 里各项都应为 0：
+       hacl_mismatch        用实际规则重新展开的可达事实与 T 不同的条数
+       vul_not_candidate    T 里有、但不在版本匹配候选里的漏洞数
+       hacl_not_enumerated  T 里有、但不在枚举集合里的可达事实数
+       truth_vs_s1_*        重新算的真值图与 S1 保存的 M(F*) 不同的结论数
+     不为 0 时先不要往下跑，把 generate_network/s2a/run_info.json 发给我。
+  2. 画图（只有展示网络时，图 2 的每个点只有 1–2 个网络，先看流程是否正常）：
+     PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u experiments/S2a_observation_E1/step2_figures.py
+  3. 跑全部统计网络（已有结果的网络自动跳过；2 个模板 × 4 档 × 20 个，约 160 个网络）：
+     PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u experiments/S2a_observation_E1/step1_observe_e1.py --workers 4
+     200 台的网络单进程内存较大，可用内存约 10 GB 时 --workers 不要超过 4。时间不够时可以把配置里的 networks_per_tier 改小。
+  4. 重画图 1–3：
+     PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u experiments/S2a_observation_E1/step2_figures.py
+     英文标签加 --lang en；图 1、图 3 换成探针覆盖缺口加 --mask coverage_holes。
+
+输出（generate_network/s2a/）
+  networks/<编号>.json   每个网络的完整结果（含 sanity）
+  e1_rows.jsonl          统计行：每个网络 × 场景 × 遮挡 × 强度一行，含四张图的被拿下主机数、目标数、结论数，
+                         漏报和多报，以及 O/D/C 各类事实数、D 里的假事实数、C 里的真事实数
+  showcase.json          展示网络的选取依据和逐台主机结果
+  run_info.json          配置、出错的网络、sanity 汇总、每个网络的耗时
+  figures/               fig1_showcase_<遮挡>、fig2_sensitivity、fig3_bracket_<遮挡>（各有 PNG 和 PDF），fig_data_*.json（图里的数字）
+
+图的内容
+  图 1  4 个展示网络，两个场景：只看到的图、按文档的图、真值、全放行四种情况下被拿下的主机比例（柱上是台数），★ 表示攻击目标被拿下。
+  图 2  横轴观测强度 v；四列分别是只看到的图漏掉的真实被拿下主机比例、全放行多报的主机比例、目标级漏报率、目标级误报率；
+        每档一种颜色，实线随机缺口、虚线探针覆盖缺口；两个模板各一行；阴影为 ±1 标准误。
+  图 3  50 台展示网络按安全区画出每台主机：红色已看到且属实，橙色真实被拿下但只看到的图漏掉，
+        浅蓝斜线只在全放行里出现（虚高），白色全放行也拿不下；粗框为攻击目标，三角为攻击者起点。
+        S2b 做完后，在同一张图上再加一层 G_up（校准后的上界）。
+
+和原计划的差别
+  图 2 原计划扫描误配置率 ρ。改变 ρ 要重新生成网络和真值，两天内做不完，所以先扫描观测强度 v 和两种遮挡；ρ 的扫描留到以后。
+  图 0（流程图）不在这里生成，等你给出画法。
