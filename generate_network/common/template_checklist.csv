@@ -1,0 +1,228 @@
+﻿template,item,detail,role_level,status
+ait,zones,inet lan dmz,,待核对
+ait,policy,fw all ACCEPT,,待核对
+ait,policy,lan inet ACCEPT,,待核对
+ait,policy,lan dmz ACCEPT,,待核对
+ait,policy,dmz inet ACCEPT,,待核对
+ait,policy,all all REJECT,,待核对
+ait,rule,"DNAT inet dmz:$mailserver tcp  25,587,143,993,110,995  -   -   -","{""action"": ""DNAT"", ""src"": {""zone"": ""inet"", ""roles"": null}, ""dst"": {""zone"": ""dmz"", ""roles"": [""mail""]}, ""proto"": ""tcp"", ""dport"": ""25,587,143,993,110,995""}",待核对
+ait,rule,"DNAT inet dmz:$webserver tcp  80,443  -   -   -","{""action"": ""DNAT"", ""src"": {""zone"": ""inet"", ""roles"": null}, ""dst"": {""zone"": ""dmz"", ""roles"": [""webserver""]}, ""proto"": ""tcp"", ""dport"": ""80,443""}",待核对
+ait,rule,DNAT inet dmz:$vpn udp  1194  -   -   -,"{""action"": ""DNAT"", ""src"": {""zone"": ""inet"", ""roles"": null}, ""dst"": {""zone"": ""dmz"", ""roles"": [""vpn""]}, ""proto"": ""udp"", ""dport"": ""1194""}",待核对
+ait,rule,SSH/ACCEPT inet fw -  -   -   -   -,"{""action"": ""SSH/ACCEPT"", ""src"": {""zone"": ""inet"", ""roles"": null}, ""dst"": {""zone"": ""fw"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+ait,rule,SSH/ACCEPT lan fw -  -   -   -   -,"{""action"": ""SSH/ACCEPT"", ""src"": {""zone"": ""lan"", ""roles"": null}, ""dst"": {""zone"": ""fw"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+ait,rule,DNS/ACCEPT lan fw -  -   -   -   -,"{""action"": ""DNS/ACCEPT"", ""src"": {""zone"": ""lan"", ""roles"": null}, ""dst"": {""zone"": ""fw"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+ait,rule,DNS/ACCEPT dmz fw -  -   -   -   -,"{""action"": ""DNS/ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": null}, ""dst"": {""zone"": ""fw"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+ait,rule,Ping/ACCEPT all all -  -   -   -   -,"{""action"": ""Ping/ACCEPT"", ""src"": {""zone"": ""all"", ""roles"": null}, ""dst"": {""zone"": ""all"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+ait,rule,ACCEPT dmz:$vpn lan all  -   -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": [""vpn""]}, ""dst"": {""zone"": ""lan"", ""roles"": null}, ""proto"": ""all"", ""dport"": ""-""}",待核对
+ait,rule,ACCEPT dmz:$cloud lan:$share udp  137  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": [""cloud_share""]}, ""dst"": {""zone"": ""lan"", ""roles"": [""internal_share""]}, ""proto"": ""udp"", ""dport"": ""137""}",待核对
+ait,rule,ACCEPT dmz:$cloud lan:$share udp  138  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": [""cloud_share""]}, ""dst"": {""zone"": ""lan"", ""roles"": [""internal_share""]}, ""proto"": ""udp"", ""dport"": ""138""}",待核对
+ait,rule,ACCEPT dmz:$cloud lan:$share udp  139  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": [""cloud_share""]}, ""dst"": {""zone"": ""lan"", ""roles"": [""internal_share""]}, ""proto"": ""udp"", ""dport"": ""139""}",待核对
+ait,rule,ACCEPT dmz:$cloud lan:$share udp  445  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": [""cloud_share""]}, ""dst"": {""zone"": ""lan"", ""roles"": [""internal_share""]}, ""proto"": ""udp"", ""dport"": ""445""}",待核对
+ait,rule,ACCEPT dmz:$cloud lan:$share tcp  139  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": [""cloud_share""]}, ""dst"": {""zone"": ""lan"", ""roles"": [""internal_share""]}, ""proto"": ""tcp"", ""dport"": ""139""}",待核对
+ait,rule,ACCEPT dmz:$cloud lan:$share tcp  445  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": [""cloud_share""]}, ""dst"": {""zone"": ""lan"", ""roles"": [""internal_share""]}, ""proto"": ""tcp"", ""dport"": ""445""}",待核对
+ait,role cloud_share @ dmz (ubuntu-bionic),apache2 tcp/80 (8/8); apache2 tcp/443 (8/8); sshd tcp/22 (8/8),,待核对
+ait,role inet_firewall @ fw (ubuntu-bionic),sshd tcp/22 (8/8),,待核对
+ait,role internal_employee @ lan (ubuntu-bionic),sshd tcp/22 (47/47),,待核对
+ait,role internal_share @ lan (ubuntu-bionic),nmbd udp/137 (8/8); nmbd udp/138 (8/8); smbd tcp/139 (8/8); smbd tcp/445 (8/8); sshd tcp/22 (8/8),,待核对
+ait,role intranet_server @ lan (ubuntu-bionic),apache2 tcp/80 (7/7); apache2 tcp/443 (7/7); sshd tcp/22 (7/7),,待核对
+ait,role mail @ dmz (debian-stretch),apache2 tcp/80 (8/8); apache2 tcp/443 (8/8); dovecot tcp/143 (8/8); dovecot tcp/993 (8/8); exim tcp/25 (8/8); exim tcp/465 (8/8); exim tcp/587 (8/8); ntpd udp/123 (8/8); sshd tcp/22 (8/8),,待核对
+ait,role monitoring @ lan (ubuntu-bionic),logstash tcp/5044 (8/8); sshd tcp/22 (8/8),,待核对
+ait,role vpn @ dmz (ubuntu-bionic),sshd tcp/22 (7/7); vpnService udp/1194 (7/7),,待核对
+ait,role webserver @ dmz (ubuntu-bionic),apache2 tcp/80 (8/8); apache2 tcp/443 (8/8); sshd tcp/22 (8/8),,待核对
+attackbed,zones,inet lan dmz admin user,,待核对
+attackbed,policy,fw all ACCEPT,,待核对
+attackbed,policy,admin all ACCEPT,,待核对
+attackbed,policy,lan inet ACCEPT,,待核对
+attackbed,policy,lan dmz ACCEPT,,待核对
+attackbed,policy,dmz inet ACCEPT,,待核对
+attackbed,policy,user all REJECT,,待核对
+attackbed,policy,all all REJECT,,待核对
+attackbed,rule,DNAT inet dmz:$CLOUD tcp  8080  -   -   -,"{""action"": ""DNAT"", ""src"": {""zone"": ""inet"", ""roles"": null}, ""dst"": {""zone"": ""dmz"", ""roles"": [""docker""]}, ""proto"": ""tcp"", ""dport"": ""8080""}",待核对
+attackbed,rule,DNAT inet dmz:$VIDEOSERVER tcp  80  -   -   -,"{""action"": ""DNAT"", ""src"": {""zone"": ""inet"", ""roles"": null}, ""dst"": {""zone"": ""dmz"", ""roles"": [""videoserver""]}, ""proto"": ""tcp"", ""dport"": ""80""}",待核对
+attackbed,rule,DNAT inet dmz:$REPOSERVER tcp  3389  -   -   -,"{""action"": ""DNAT"", ""src"": {""zone"": ""inet"", ""roles"": null}, ""dst"": {""zone"": ""dmz"", ""roles"": [""reposerver""]}, ""proto"": ""tcp"", ""dport"": ""3389""}",待核对
+attackbed,rule,DNAT inet dmz:$REPOSERVER tcp  4501  -   -   -,"{""action"": ""DNAT"", ""src"": {""zone"": ""inet"", ""roles"": null}, ""dst"": {""zone"": ""dmz"", ""roles"": [""reposerver""]}, ""proto"": ""tcp"", ""dport"": ""4501""}",待核对
+attackbed,rule,DNAT inet dmz:$REPOSERVER tcp  5901  -   -   -,"{""action"": ""DNAT"", ""src"": {""zone"": ""inet"", ""roles"": null}, ""dst"": {""zone"": ""dmz"", ""roles"": [""reposerver""]}, ""proto"": ""tcp"", ""dport"": ""5901""}",待核对
+attackbed,rule,ACCEPT dmz lan:$LINUXSHARE tcp  1881  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": null}, ""dst"": {""zone"": ""lan"", ""roles"": [""linuxshare""]}, ""proto"": ""tcp"", ""dport"": ""1881""}",待核对
+attackbed,rule,ACCEPT dmz lan:$LINUXSHARE tcp  111  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": null}, ""dst"": {""zone"": ""lan"", ""roles"": [""linuxshare""]}, ""proto"": ""tcp"", ""dport"": ""111""}",待核对
+attackbed,rule,ACCEPT dmz lan:$LINUXSHARE udp  111  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": null}, ""dst"": {""zone"": ""lan"", ""roles"": [""linuxshare""]}, ""proto"": ""udp"", ""dport"": ""111""}",待核对
+attackbed,rule,ACCEPT dmz lan:$LINUXSHARE tcp  2049  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": null}, ""dst"": {""zone"": ""lan"", ""roles"": [""linuxshare""]}, ""proto"": ""tcp"", ""dport"": ""2049""}",待核对
+attackbed,rule,ACCEPT dmz lan:$LINUXSHARE udp  2049  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": null}, ""dst"": {""zone"": ""lan"", ""roles"": [""linuxshare""]}, ""proto"": ""udp"", ""dport"": ""2049""}",待核对
+attackbed,rule,ACCEPT dmz lan:$WAZUH tcp  1514  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": null}, ""dst"": {""zone"": ""lan"", ""roles"": [""wazuh""]}, ""proto"": ""tcp"", ""dport"": ""1514""}",待核对
+attackbed,rule,ACCEPT dmz lan:$WAZUH tcp  1515  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": null}, ""dst"": {""zone"": ""lan"", ""roles"": [""wazuh""]}, ""proto"": ""tcp"", ""dport"": ""1515""}",待核对
+attackbed,rule,ACCEPT user fw tcp  3128  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""user"", ""roles"": null}, ""dst"": {""zone"": ""fw"", ""roles"": null}, ""proto"": ""tcp"", ""dport"": ""3128""}",待核对
+attackbed,rule,ACCEPT fw dmz tcp  80  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""fw"", ""roles"": null}, ""dst"": {""zone"": ""dmz"", ""roles"": null}, ""proto"": ""tcp"", ""dport"": ""80""}",待核对
+attackbed,rule,ACCEPT fw dmz tcp  443  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""fw"", ""roles"": null}, ""dst"": {""zone"": ""dmz"", ""roles"": null}, ""proto"": ""tcp"", ""dport"": ""443""}",待核对
+attackbed,rule,ACCEPT user inet tcp  4443  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""user"", ""roles"": null}, ""dst"": {""zone"": ""inet"", ""roles"": null}, ""proto"": ""tcp"", ""dport"": ""4443""}",待核对
+attackbed,rule,ACCEPT user inet tcp  21114  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""user"", ""roles"": null}, ""dst"": {""zone"": ""inet"", ""roles"": null}, ""proto"": ""tcp"", ""dport"": ""21114""}",待核对
+attackbed,rule,ACCEPT user inet tcp  21115  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""user"", ""roles"": null}, ""dst"": {""zone"": ""inet"", ""roles"": null}, ""proto"": ""tcp"", ""dport"": ""21115""}",待核对
+attackbed,rule,ACCEPT user inet tcp  21116  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""user"", ""roles"": null}, ""dst"": {""zone"": ""inet"", ""roles"": null}, ""proto"": ""tcp"", ""dport"": ""21116""}",待核对
+attackbed,rule,ACCEPT user inet tcp  21117  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""user"", ""roles"": null}, ""dst"": {""zone"": ""inet"", ""roles"": null}, ""proto"": ""tcp"", ""dport"": ""21117""}",待核对
+attackbed,rule,ACCEPT user inet tcp  21118  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""user"", ""roles"": null}, ""dst"": {""zone"": ""inet"", ""roles"": null}, ""proto"": ""tcp"", ""dport"": ""21118""}",待核对
+attackbed,rule,ACCEPT user inet tcp  8000  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""user"", ""roles"": null}, ""dst"": {""zone"": ""inet"", ""roles"": null}, ""proto"": ""tcp"", ""dport"": ""8000""}",待核对
+attackbed,rule,ACCEPT user inet udp  21116  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""user"", ""roles"": null}, ""dst"": {""zone"": ""inet"", ""roles"": null}, ""proto"": ""udp"", ""dport"": ""21116""}",待核对
+attackbed,rule,ACCEPT user inet udp  443  -   -   -,"{""action"": ""ACCEPT"", ""src"": {""zone"": ""user"", ""roles"": null}, ""dst"": {""zone"": ""inet"", ""roles"": null}, ""proto"": ""udp"", ""dport"": ""443""}",待核对
+attackbed,rule,SSH/ACCEPT lan fw -  -   -   -   -,"{""action"": ""SSH/ACCEPT"", ""src"": {""zone"": ""lan"", ""roles"": null}, ""dst"": {""zone"": ""fw"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+attackbed,rule,SSH/ACCEPT dmz fw -  -   -   -   -,"{""action"": ""SSH/ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": null}, ""dst"": {""zone"": ""fw"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+attackbed,rule,SSH/ACCEPT admin fw -  -   -   -   -,"{""action"": ""SSH/ACCEPT"", ""src"": {""zone"": ""admin"", ""roles"": null}, ""dst"": {""zone"": ""fw"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+attackbed,rule,DNS/ACCEPT lan fw -  -   -   -   -,"{""action"": ""DNS/ACCEPT"", ""src"": {""zone"": ""lan"", ""roles"": null}, ""dst"": {""zone"": ""fw"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+attackbed,rule,DNS/ACCEPT dmz fw -  -   -   -   -,"{""action"": ""DNS/ACCEPT"", ""src"": {""zone"": ""dmz"", ""roles"": null}, ""dst"": {""zone"": ""fw"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+attackbed,rule,DNS/ACCEPT admin fw -  -   -   -   -,"{""action"": ""DNS/ACCEPT"", ""src"": {""zone"": ""admin"", ""roles"": null}, ""dst"": {""zone"": ""fw"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+attackbed,rule,DNS/ACCEPT user fw -  -   -   -   -,"{""action"": ""DNS/ACCEPT"", ""src"": {""zone"": ""user"", ""roles"": null}, ""dst"": {""zone"": ""fw"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+attackbed,rule,Ping/ACCEPT all all -  -   -   -   -,"{""action"": ""Ping/ACCEPT"", ""src"": {""zone"": ""all"", ""roles"": null}, ""dst"": {""zone"": ""all"", ""roles"": null}, ""proto"": ""-"", ""dport"": ""-""}",待核对
+attackbed,role adminpc @ lan (ubuntu-jammy),sshd tcp/22 (1/1); x11vnc tcp/5900 (1/1),,待核对
+attackbed,role client @ user (ubuntu-jammy),sshd tcp/22 (5/5); x11vnc tcp/5900 (5/5),,待核对
+attackbed,role docker @ dmz (ubuntu-noble),sshd tcp/22 (1/1),,待核对
+attackbed,role inetfw @ fw (ubuntu-jammy),squid tcp/3128 (34/34); sshd tcp/22 (34/34),,待核对
+attackbed,role linuxshare @ lan (debian-bookworm),nfsd tcp/2049 (7/7); nfsd udp/2049 (7/7); rpcbind tcp/111 (7/7); rpcbind udp/111 (7/7); sshd tcp/22 (7/7),,待核对
+attackbed,role reposerver @ dmz (ubuntu-jammy),apache2 tcp/80 (7/7); apache2 tcp/443 (7/7); puppetserver tcp/8140 (7/7); rpcbind tcp/111 (7/7); rpcbind udp/111 (7/7); sshd tcp/22 (7/7); vncserver tcp/5901 (7/7),,待核对
+attackbed,role videoserver @ dmz (debian-bullseye),apache2 tcp/80 (26/26); apache2 tcp/443 (26/26); sshd tcp/22 (26/26); zoneminder tcp/80 (26/26),,待核对
+attackbed,role wazuh @ lan (ubuntu-noble),sshd tcp/22 (34/34); wazuh_manager tcp/1514 (34/34); wazuh_manager tcp/1515 (34/34),,待核对
+ait,dropped_rule,"DNAT inet dmz:$mailserver tcp  25,587,143,993,110,995  -   -   -",unresolved_address:172.24.251.90 [shaw],待核对：确认丢弃理由
+ait,dropped_rule,"DNAT inet dmz:$webserver tcp  80,443  -   -   -",unresolved_address:172.24.251.86 [shaw],待核对：确认丢弃理由
+ait,dropped_rule,DNAT inet dmz:$vpn udp  1194  -   -   -,unresolved_address:172.24.249.224 [shaw],待核对：确认丢弃理由
+ait,dropped_rule,ACCEPT dmz:$vpn lan all  -   -   -   -,unresolved_address:172.24.249.224 [shaw],待核对：确认丢弃理由
+ait,dropped_rule,ACCEPT dmz:$cloud lan:$share udp  137  -   -   -,unresolved_address:172.24.249.212 [shaw],待核对：确认丢弃理由
+ait,dropped_rule,ACCEPT dmz:$cloud lan:$share udp  138  -   -   -,unresolved_address:172.24.249.212 [shaw],待核对：确认丢弃理由
+ait,dropped_rule,ACCEPT dmz:$cloud lan:$share udp  139  -   -   -,unresolved_address:172.24.249.212 [shaw],待核对：确认丢弃理由
+ait,dropped_rule,ACCEPT dmz:$cloud lan:$share udp  445  -   -   -,unresolved_address:172.24.249.212 [shaw],待核对：确认丢弃理由
+ait,dropped_rule,ACCEPT dmz:$cloud lan:$share tcp  139  -   -   -,unresolved_address:172.24.249.212 [shaw],待核对：确认丢弃理由
+ait,dropped_rule,ACCEPT dmz:$cloud lan:$share tcp  445  -   -   -,unresolved_address:172.24.249.212 [shaw],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_autostart_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_autostart_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_autostart_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_autostart_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_autostart_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_autostart_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_autostart_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_autostart_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_autostart_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_autostart_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_autostart_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_autostart_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_cron_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_cron_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_cron_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_cron_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_cron_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_cron_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_cron_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_cron_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_cron_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_cron_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_cron_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_cron_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_pwnkit_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_pwnkit_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_pwnkit_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_pwnkit_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_pwnkit_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_pwnkit_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_pwnkit_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_pwnkit_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_pwnkit_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_pwnkit_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_pwnkit_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_pwnkit_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_racecondition_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_racecondition_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_racecondition_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_racecondition_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_racecondition_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_racecondition_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_racecondition_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_racecondition_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_racecondition_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_racecondition_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_racecondition_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_racecondition_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_sudo_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_sudo_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_sudo_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_sudo_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_sudo_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_sudo_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_sudo_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_sudo_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_sudo_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_sudo_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_sudo_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_sudo_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_validaccount_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_validaccount_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_validaccount_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_validaccount_localaccount],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_validaccount_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_validaccount_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_validaccount_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_validaccount_pam],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_1_validaccount_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_1_validaccount_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_validaccount_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_1_validaccount_sshkey],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_2_cron],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_2_cron],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_2_cron],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_2_cron],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_2_rootkit],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_2_rootkit],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_2_rootkit],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_2_rootkit],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_3_ssh_apt],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_3_ssh_apt],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_3_ssh_apt],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_3_ssh_apt],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_3_ssh_healthcheck],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_3_ssh_healthcheck],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_3_ssh_healthcheck],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_3_ssh_healthcheck],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_3_ssh_puppet],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_3_ssh_puppet],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_3_ssh_puppet],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_3_ssh_puppet],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_3_vnc_apt],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_3_vnc_apt],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_3_vnc_apt],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_3_vnc_apt],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_3_vnc_healthcheck],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_3_vnc_healthcheck],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_3_vnc_healthcheck],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_3_vnc_healthcheck],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_3_vnc_puppet],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_3_vnc_puppet],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_3_vnc_puppet],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_3_vnc_puppet],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_4],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_4],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_4],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_4],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_5],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_5],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_5],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_5],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_6_macro_binary],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_6_macro_binary],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_6_macro_binary],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_6_macro_binary],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_6_macro_cron],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_6_macro_cron],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_6_macro_cron],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_6_macro_cron],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_6_plugin],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_6_plugin],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_6_plugin],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_6_plugin],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_6_screensharing_binary],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_6_screensharing_binary],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_6_screensharing_binary],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_6_screensharing_binary],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_6_screensharing_cron],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_6_screensharing_cron],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_6_screensharing_cron],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_6_screensharing_cron],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$VIDEOSERVER:22 tcp  2222  -   -   -,port_translating_dnat [scenario_7],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$REPOSERVER:22 tcp  10022  -   -   -,port_translating_dnat [scenario_7],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_7],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet lan:$KAFKA tcp  9092  -   -   -,unresolved_address:192.168.100.10 [scenario_7],待核对：确认丢弃理由
+attackbed,dropped_rule,ACCEPT dmz lan:$LINUXSHARE tcp  22  -   -   -,not_in_standard_rule_set [1/34 个参照],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$CLOUD tcp  25  -   -   -,not_in_standard_rule_set [1/34 个参照],待核对：确认丢弃理由
+attackbed,dropped_rule,DNAT inet dmz:$CLOUD tcp  143  -   -   -,not_in_standard_rule_set [1/34 个参照],待核对：确认丢弃理由

@@ -1,0 +1,49 @@
+{
+ "id": "ait_native_0084",
+ "template": "ait",
+ "mode": "fidelity",
+ "tier": null,
+ "size": 12,
+ "index": 84,
+ "split": "fidelity",
+ "n_hosts": 12,
+ "roles": {
+  "inet_firewall": 1,
+  "vpn": 1,
+  "monitoring": 1,
+  "webserver": 1,
+  "mail": 1,
+  "cloud_share": 1,
+  "internal_share": 1,
+  "intranet_server": 1,
+  "internal_employee": 4
+ },
+ "n_principals": 9,
+ "n_facts": 553,
+ "n_hacl_raw": 343,
+ "n_vulnerabilities": 26,
+ "misconfigs": {
+  "lateral_ssh": 1
+ },
+ "n_exceptions": 0,
+ "reasons": {
+  "policy:allow": 174,
+  "rule:allow": 27,
+  "same_zone:allow": 135,
+  "policy:deny": 65,
+  "dnat:allow": 7
+ },
+ "provenance": {
+  "reach:template": 342,
+  "derived:http": 54,
+  "A5": 14,
+  "reach:misconfig:lateral_ssh": 1,
+  "template": 77,
+  "B3": 26,
+  "nvd": 24,
+  "A2": 9,
+  "A3": 4,
+  "A4": 2
+ },
+ "targets": []
+}

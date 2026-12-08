@@ -1,0 +1,67 @@
+ThreatWeaver 实现模块大纲
+独立于实验 RP  |  只列开发模块、输入输出、顺序和测试  |  2026-10-15
+实现原则：不重写 ThreatWeaver 的增量推理核心。新增 AIT/OpTC 日志→标准事件→Primitive Facts 的适配层、可切换的论文规则预处理、MulVAL 公平基线与测量模块。
+约束：Python 3.11.16 / Ubuntu 26.04.1；固定 threat-weaver==1.0.0；数据分块/流式读取；MulVAL/XSB 使用隔离环境。仅记录当前有证据的事实，不默认为缺失字段编值。
+1. 项目最小结构与产出
+目录 / 文件组 | 用途（新增文件名为建议，非作者现有代码）
+configs/ | 数据源路径、事实字段、论文规则开关、样本窗口、随机种子、实验参数。
+data/raw/ | 只读存放已下载 AIT、OpTC 原始归档与 NVD 快照，保存校验和。
+data/normalized/ | 统一事件表及原始来源定位；按数据集/主机/时间分区。
+data/facts/ | 按批次输出 initial.P、delta_*.P、all_until_*.P 与事实证据清单。
+src/adapters/ | AIT Audit / AIT NetFlow / OpTC eCAR / OpTC Bro 的数据解析。
+src/modeling/ | 通信、服务、权限、目录筛选、漏洞与告警的事实生成。
+src/engines/ | ThreatWeaver 官方接口封装；MulVAL/XSB 相同事实与规则运行封装。
+src/experiments/ | 全量与增量、Host-Centric、规则消融、RPC 合成场景与 OpTC 扩容。
+src/evaluation/ | 覆盖率、节点/边差异、路径查询、计时、内存和绘图。
+tests/ 与 outputs/ | 样例单测、差异验证、参数快照、图和 metrics 汇总。
+2. 必须统一的数据契约
+层次 | 统一字段或 Fact | 注意事项
+事件基本字段 | dataset_id、host_id、timestamp、event_id、event_type、raw_ref | 保留日志原始时间、原始值和来源位置；不把标签当输入事实。
+连接五元组 | src_ip、src_port、protocol、dst_ip、dst_port | 另存 raw_src/raw_dst 与 logical_src/logical_dst；转 hacl 后 source port 不再是参数，但 sidecar 保留。
+进程/文件/账户 | pid、ppid、program、command_line、user、action、file_path | 保留原始值及规范化值，避免目录/服务抽象影响溯源。
+七类 Primitive Facts | attackerLocated/1、hacl/4、vulExists/5、hostServiceInfo/5、filesWithAccess/4、hasAccount/2、illegalLogIn/3 | 只有可用的 Facts 才输出；元事实 attackGoal/1 单独处理。
+推导与图 | netAccess/3、execCode/2、accessFile/3、dos/2、maliciousInput/1；节点和推导边 | 交给官方规则推理；所有实验对相同 fact identity 去重。
+3. 开发模块：按依赖顺序实现
+模块 | 输入 → 处理职责 → 输出 | 必要测试 / 适用阶段
+M00｜官方环境校验 | 3H1G.P + 原 interaction.yaml → 运行官方 API、固定版本和图输出。 | 重复运行事实/边一致；S0。
+M01｜清点/对齐 | AIT 两个 ZIP 的路径与元数据 → 识别同场景主机/IP、UTC/时区及实际时间覆盖；生成 manifest。 | 查出无映射 IP、主机错位和时间不重叠；S1。
+M02｜AIT 解析 | NetFlow CSV、Audit SYSCALL/PATH/CWD/EXECVE、Auth/配置 → 关联 Audit event ID，流式标准化。 | 抽样与原始字段逐条对照；S1。
+M03｜实体关联 | 标准事件 → host / IP / PID / Process / User / Port / Service 映射。 | 服务识别依据可回溯，记录一对多不确定性；S1–S3。
+M04｜网络事实 | 连接五元组 → 选择完整/不完整连接策略、去重与 80/8080 方向视角、端口归并 → hacl。 | 原始方向不变；仅符合条件时改变逻辑方向；S1–S4。
+M05｜主机事实 | Process/Service、File、Auth → hostServiceInfo、filesWithAccess、hasAccount、illegalLogIn 候选。 | 成功/失败登录分别判断；空字段不给默认 root；S1–S3。
+M06｜权限字典 | 历史 File Events → PageRank 权重 / 剪枝 / PMM 最长前缀 / 未匹配最多五层 → 目录语义。 | 保留完整原始路径；权重、阈值和拟合窗口可复核；S3–S4。
+M07｜漏洞与初始状态 | 主机软件版本+NVD → 可证实匹配的 CVE 候选；标签和明确假设 → attackerLocated / attackGoal。 | 缺少版本则标 unknown；随机 10% 与真实候选隔离；S3–S4。
+M08｜事实导出与审计 | 统一事实 → 语法检查、转义、去重、timestamp 排序、.P initial/delta/all、证据映射。 | 读回核验；合并所有 delta 应等于 total；S1–S5。
+M09｜ThreatWeaver 接入 | 同一 LogicalAGAnalyzer / interaction.yaml + 事实流 → update() 与逐窗节点/边。 | 全量/增量最终集合差异可解释，时间单独计；S0–S5。
+M10｜分区与查询 | 全局 fact/graph → host local external 映射、图合并、前/后向、指定端点路径。 | 分区路径可映回原全局 host；设置查询上限时记非穷举；S3–S5。
+M11｜MulVAL 适配 | 同一 .P/规则子集 → 翻译规则到 MulVAL 格式、XSB 执行、标准化节点/边。 | 与 ThreatWeaver 比较时完全同条件，输出不可比规则清单；S4。
+M12｜实验编排/度量 | 配置与模式 → RPC 合成、时间窗/主机扩容、消融、计时、RSS、覆盖率和图差异。 | 固定运行种子、重复次数和所有参数；S2–S5。
+M13｜OpTC 解析 | 同一 OpTC 场景 eCAR + Bro/FLOW → Windows 路径和 principal 标准化 → 复用 M03–M12。 | 与 AIT 的 Fact Schema 完全相同；S5。
+4. 实验模式与配置（避免混淆不同实验）
+模式 | 必须固定与产出
+smoke_official | 仅官方 3H1G.P + 原 interaction.yaml；输出规则/版本/图 fingerprint。
+ait_no_cve | AIT 真实事实、无 vulExists，固定 attackerLocated 的证据或测试假设；按时间回放。
+ait_version_cve | 只加入有资产/版本依据的漏洞候选；保存 CVE→Program→Service 的完整匹配链。
+ait_synthetic_cve_sensitivity | 仅为复现论文启发而做的独立概率条件；固定种子和重复次数；与真实候选隔离。
+ait_ablation | 逐个开启/关闭方向翻转、进程归并、端口抽象、目录剪枝、PMM、Host-Centric、File Read 过滤（条件性）。
+mulval_equal_snapshot | 相同事实与规则：双方冷启动对同一累计快照；随后独立报告增量 vs 重新全量的动态工作负载。
+rpc_synthetic_scale | 合成 Table 1 的 fully connected RPC/TCP 135/CVE-2010-1039，不混入 AIT 事实。
+optc_scale | OpTC 实际可用递增主机子集/时间窗；跨平台格式验证、吞吐、延迟和内存。
+5. 推荐的实现顺序和完成依赖
+实现波次 | 先完成的模块 | 允许进入下一步的条件
+Wave 0：半天～数天 | M00，初步 M01 | 官方样例可重复，真实 AIT 文件与字段已清点。
+Wave 1：最低复现 | M02–M05、M08、M09（只需有证据的网络/服务/账户 Facts） | AIT 按窗输出有效 .P、同一引擎增量更新、累计和全量图检查；不依赖 CVE。
+Wave 2：AIT 完整 | M06、M07、M10，并完成 M03–M05 的字段覆盖 | 权限/服务/CVE 证据清单和路径查询可生成，缺失项清楚标 N/A。
+Wave 3：对照复现 | M11、M12，包含 RPC 与消融 | 同输入同规则的 MulVAL 覆盖与延迟对照，性能任务与预处理时间拆分。
+Wave 4：OpTC 扩展 | M13 + 已完成的 M03–M12 | 对递增 host/window 重放可完成，无全量下载/内存超限。
+6. 输出文件与验收测试
+输出 | 最低要求
+facts_manifest.csv / fact_evidence.parquet | 每个 Fact 的来源、主机、时间、原字段、可信级别与变换开关。
+initial.P / delta_*.P / cumulative_*.P | 语法正确、可重复导入；所有 delta 去重并集等于累计事实。
+graph_snapshot.gml / derivation_edges.csv | 明确全局或局部图、Fact Identity 与边语义；保存每个时间窗快照。
+comparison.csv / ablation.csv | 统一方法输入/规则/参数；图节点覆盖、边差异、Path 差异和性能指标。
+metrics.csv / run_manifest.json | 事件量、Facts 量、图规模、全量/增量/查询耗时、RSS、种子、版本和数据窗口。
+validation_report.md | 缺失字段、未绑定变量、因特殊字符造成的不一致、数据集/规则限制和可重跑命令说明。
+不在本阶段开发：全新攻击规则自动学习、实时漏洞扫描器、完整图撤销与回滚、AI/GNN 模型或与你后续方法的比较；这些均不属于当前 ThreatWeaver 复现的最低或完整交付要求。
+核对来源
+ThreatWeaver GitHub：当前可用 API 与 interaction.yaml  ·  原论文：§3 方法、§4 实验与 Table 1–4  ·  AIT-LDS v2.1  ·  AIT-NDS NetFlow  ·  OpTC eCAR / Bro 数据描述  ·  MulVAL

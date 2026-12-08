@@ -1,0 +1,61 @@
+{
+ "id": "ait_n200_0098",
+ "template": "ait",
+ "mode": "tier",
+ "tier": 200,
+ "size": 200,
+ "index": 98,
+ "split": "train",
+ "n_hosts": 200,
+ "roles": {
+  "inet_firewall": 1,
+  "vpn": 1,
+  "monitoring": 1,
+  "database": 4,
+  "webserver": 49,
+  "mail": 61,
+  "cloud_share": 2,
+  "internal_share": 1,
+  "intranet_server": 19,
+  "internal_employee": 61
+ },
+ "n_principals": 149,
+ "n_facts": 182341,
+ "n_hacl_raw": 152183,
+ "n_vulnerabilities": 612,
+ "misconfigs": {
+  "not_implemented": 2,
+  "stale_allow": 8,
+  "lateral_ssh": 3
+ },
+ "n_exceptions": 5,
+ "reasons": {
+  "policy:allow": 61781,
+  "same_zone:allow": 90153,
+  "rule:allow": 242,
+  "policy:deny": 15817,
+  "dnat:allow": 7
+ },
+ "provenance": {
+  "reach:template": 152169,
+  "derived:http": 24143,
+  "A5": 168,
+  "reach:misconfig:stale_allow": 8,
+  "reach:exception": 3,
+  "reach:misconfig:lateral_ssh": 3,
+  "template": 4714,
+  "A7": 8,
+  "B3": 612,
+  "nvd": 141,
+  "A1": 15,
+  "A2": 149,
+  "A3": 131,
+  "A4": 77
+ },
+ "targets": [
+  "h0025",
+  "h0183",
+  "h0163",
+  "h0171"
+ ]
+}

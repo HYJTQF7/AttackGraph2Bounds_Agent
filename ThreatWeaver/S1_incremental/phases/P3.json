@@ -1,0 +1,552 @@
+{
+  "phase": "P3",
+  "begin_utc": "2022-01-24T00:00:02.274306+00:00",
+  "end_utc_exclusive": "2022-01-25T12:00:02.274306+00:00",
+  "last_input_in_phase": "2022-01-25T06:56:00+00:00",
+  "new_input_facts": 892,
+  "cumulative_input_facts": 3843,
+  "derived_facts": 43,
+  "graph_nodes": 130,
+  "graph_edges": 129,
+  "new_graph_nodes": 105,
+  "new_graph_edges": 105,
+  "removed_nodes": 0,
+  "removed_edges": 0,
+  "incremental_core_seconds": 0.012934338767081499,
+  "incremental_graph_seconds": 0.00040405249455943704,
+  "cold_core_seconds": 0.012425194028764963,
+  "cold_graph_seconds": 0.0001958599896170199,
+  "facts_match": true,
+  "traces_match": true,
+  "graph_match": true,
+  "passed": true,
+  "new_semantic_nodes": [
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,143)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,22)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,25)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,443)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,465)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,587)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,80)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,993)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,143)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,22)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,25)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,443)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,587)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,80)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,993)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,udp,1194)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,22)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,53)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,mail,tcp,143)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,mail,tcp,25)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,mail,tcp,587)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,mail,tcp,993)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,143)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,22)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,25)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,443)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,465)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,587)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,80)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,993)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,vpn,udp,1194)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,webserver,tcp,443)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(attacker_0,webserver,tcp,80)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,attacker_0,tcp,80)\"]",
+    "[\"fact\", \"LEAF\", \"hacl(intranet_server,attacker_0,tcp,80)\"]",
+    "[\"fact\", \"OR\", \"maliciousInput(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c)\"]",
+    "[\"fact\", \"OR\", \"maliciousInput(intranet_server)\"]",
+    "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,143)\"]",
+    "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,22)\"]",
+    "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,25)\"]",
+    "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,443)\"]",
+    "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,465)\"]",
+    "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,587)\"]",
+    "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,80)\"]",
+    "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,993)\"]",
+    "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,143)\"]",
+    "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,22)\"]",
+    "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,25)\"]",
+    "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,443)\"]",
+    "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,587)\"]",
+    "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,80)\"]",
+    "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,993)\"]",
+    "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,udp,1194)\"]",
+    "[\"fact\", \"OR\", \"netAccess(id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,22)\"]",
+    "[\"fact\", \"OR\", \"netAccess(id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,53)\"]",
+    "[\"fact\", \"OR\", \"netAccess(mail,tcp,143)\"]",
+    "[\"fact\", \"OR\", \"netAccess(mail,tcp,25)\"]",
+    "[\"fact\", \"OR\", \"netAccess(mail,tcp,587)\"]",
+    "[\"fact\", \"OR\", \"netAccess(mail,tcp,993)\"]",
+    "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,143)\"]",
+    "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,22)\"]",
+    "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,25)\"]",
+    "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,443)\"]",
+    "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,465)\"]",
+    "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,587)\"]",
+    "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,80)\"]",
+    "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,993)\"]",
+    "[\"fact\", \"OR\", \"netAccess(vpn,udp,1194)\"]",
+    "[\"fact\", \"OR\", \"netAccess(webserver,tcp,443)\"]",
+    "[\"fact\", \"OR\", \"netAccess(webserver,tcp,80)\"]",
+    "[\"rule\", \"browsing a malicious website\", [\"attackerLocated(attacker_0)\", \"hacl(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,attacker_0,tcp,80)\"], [\"maliciousInput(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c)\"]]",
+    "[\"rule\", \"browsing a malicious website\", [\"attackerLocated(attacker_0)\", \"hacl(intranet_server,attacker_0,tcp,80)\"], [\"maliciousInput(intranet_server)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,143)\"], [\"netAccess(davey_mail,tcp,143)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,22)\"], [\"netAccess(davey_mail,tcp,22)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,25)\"], [\"netAccess(davey_mail,tcp,25)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,443)\"], [\"netAccess(davey_mail,tcp,443)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,465)\"], [\"netAccess(davey_mail,tcp,465)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,587)\"], [\"netAccess(davey_mail,tcp,587)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,80)\"], [\"netAccess(davey_mail,tcp,80)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,993)\"], [\"netAccess(davey_mail,tcp,993)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,143)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,143)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,22)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,22)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,25)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,25)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,443)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,443)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,587)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,587)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,80)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,80)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,993)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,993)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,udp,1194)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,udp,1194)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,22)\"], [\"netAccess(id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,22)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,53)\"], [\"netAccess(id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,53)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,143)\"], [\"netAccess(mail,tcp,143)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,25)\"], [\"netAccess(mail,tcp,25)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,587)\"], [\"netAccess(mail,tcp,587)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,993)\"], [\"netAccess(mail,tcp,993)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,143)\"], [\"netAccess(morris_mail,tcp,143)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,22)\"], [\"netAccess(morris_mail,tcp,22)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,25)\"], [\"netAccess(morris_mail,tcp,25)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,443)\"], [\"netAccess(morris_mail,tcp,443)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,465)\"], [\"netAccess(morris_mail,tcp,465)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,587)\"], [\"netAccess(morris_mail,tcp,587)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,80)\"], [\"netAccess(morris_mail,tcp,80)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,993)\"], [\"netAccess(morris_mail,tcp,993)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,vpn,udp,1194)\"], [\"netAccess(vpn,udp,1194)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,webserver,tcp,443)\"], [\"netAccess(webserver,tcp,443)\"]]",
+    "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,webserver,tcp,80)\"], [\"netAccess(webserver,tcp,80)\"]]"
+  ],
+  "new_semantic_edges": [
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"browsing a malicious website\", [\"attackerLocated(attacker_0)\", \"hacl(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,attacker_0,tcp,80)\"], [\"maliciousInput(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"browsing a malicious website\", [\"attackerLocated(attacker_0)\", \"hacl(intranet_server,attacker_0,tcp,80)\"], [\"maliciousInput(intranet_server)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,143)\"], [\"netAccess(davey_mail,tcp,143)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,22)\"], [\"netAccess(davey_mail,tcp,22)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,25)\"], [\"netAccess(davey_mail,tcp,25)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,443)\"], [\"netAccess(davey_mail,tcp,443)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,465)\"], [\"netAccess(davey_mail,tcp,465)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,587)\"], [\"netAccess(davey_mail,tcp,587)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,80)\"], [\"netAccess(davey_mail,tcp,80)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,993)\"], [\"netAccess(davey_mail,tcp,993)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,143)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,143)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,22)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,22)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,25)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,25)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,443)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,443)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,587)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,587)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,80)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,80)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,993)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,993)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,udp,1194)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,udp,1194)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,22)\"], [\"netAccess(id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,22)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,53)\"], [\"netAccess(id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,53)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,143)\"], [\"netAccess(mail,tcp,143)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,25)\"], [\"netAccess(mail,tcp,25)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,587)\"], [\"netAccess(mail,tcp,587)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,993)\"], [\"netAccess(mail,tcp,993)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,143)\"], [\"netAccess(morris_mail,tcp,143)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,22)\"], [\"netAccess(morris_mail,tcp,22)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,25)\"], [\"netAccess(morris_mail,tcp,25)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,443)\"], [\"netAccess(morris_mail,tcp,443)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,465)\"], [\"netAccess(morris_mail,tcp,465)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,587)\"], [\"netAccess(morris_mail,tcp,587)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,80)\"], [\"netAccess(morris_mail,tcp,80)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,993)\"], [\"netAccess(morris_mail,tcp,993)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,vpn,udp,1194)\"], [\"netAccess(vpn,udp,1194)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,webserver,tcp,443)\"], [\"netAccess(webserver,tcp,443)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"attackerLocated(attacker_0)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,webserver,tcp,80)\"], [\"netAccess(webserver,tcp,80)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,143)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,143)\"], [\"netAccess(davey_mail,tcp,143)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,22)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,22)\"], [\"netAccess(davey_mail,tcp,22)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,25)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,25)\"], [\"netAccess(davey_mail,tcp,25)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,443)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,443)\"], [\"netAccess(davey_mail,tcp,443)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,465)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,465)\"], [\"netAccess(davey_mail,tcp,465)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,587)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,587)\"], [\"netAccess(davey_mail,tcp,587)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,80)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,80)\"], [\"netAccess(davey_mail,tcp,80)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,davey_mail,tcp,993)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,993)\"], [\"netAccess(davey_mail,tcp,993)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,143)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,143)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,143)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,22)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,22)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,22)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,25)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,25)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,25)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,443)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,443)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,443)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,587)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,587)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,587)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,80)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,80)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,80)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,993)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,993)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,993)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,udp,1194)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,udp,1194)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,udp,1194)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,22)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,22)\"], [\"netAccess(id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,22)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,53)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,53)\"], [\"netAccess(id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,53)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,mail,tcp,143)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,143)\"], [\"netAccess(mail,tcp,143)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,mail,tcp,25)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,25)\"], [\"netAccess(mail,tcp,25)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,mail,tcp,587)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,587)\"], [\"netAccess(mail,tcp,587)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,mail,tcp,993)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,993)\"], [\"netAccess(mail,tcp,993)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,143)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,143)\"], [\"netAccess(morris_mail,tcp,143)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,22)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,22)\"], [\"netAccess(morris_mail,tcp,22)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,25)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,25)\"], [\"netAccess(morris_mail,tcp,25)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,443)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,443)\"], [\"netAccess(morris_mail,tcp,443)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,465)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,465)\"], [\"netAccess(morris_mail,tcp,465)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,587)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,587)\"], [\"netAccess(morris_mail,tcp,587)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,80)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,80)\"], [\"netAccess(morris_mail,tcp,80)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,morris_mail,tcp,993)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,993)\"], [\"netAccess(morris_mail,tcp,993)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,vpn,udp,1194)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,vpn,udp,1194)\"], [\"netAccess(vpn,udp,1194)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,webserver,tcp,443)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,webserver,tcp,443)\"], [\"netAccess(webserver,tcp,443)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(attacker_0,webserver,tcp,80)\"]",
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,webserver,tcp,80)\"], [\"netAccess(webserver,tcp,80)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,attacker_0,tcp,80)\"]",
+      "[\"rule\", \"browsing a malicious website\", [\"attackerLocated(attacker_0)\", \"hacl(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,attacker_0,tcp,80)\"], [\"maliciousInput(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c)\"]]"
+    ],
+    [
+      "[\"fact\", \"LEAF\", \"hacl(intranet_server,attacker_0,tcp,80)\"]",
+      "[\"rule\", \"browsing a malicious website\", [\"attackerLocated(attacker_0)\", \"hacl(intranet_server,attacker_0,tcp,80)\"], [\"maliciousInput(intranet_server)\"]]"
+    ],
+    [
+      "[\"rule\", \"browsing a malicious website\", [\"attackerLocated(attacker_0)\", \"hacl(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,attacker_0,tcp,80)\"], [\"maliciousInput(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c)\"]]",
+      "[\"fact\", \"OR\", \"maliciousInput(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c)\"]"
+    ],
+    [
+      "[\"rule\", \"browsing a malicious website\", [\"attackerLocated(attacker_0)\", \"hacl(intranet_server,attacker_0,tcp,80)\"], [\"maliciousInput(intranet_server)\"]]",
+      "[\"fact\", \"OR\", \"maliciousInput(intranet_server)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,143)\"], [\"netAccess(davey_mail,tcp,143)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,143)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,22)\"], [\"netAccess(davey_mail,tcp,22)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,22)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,25)\"], [\"netAccess(davey_mail,tcp,25)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,25)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,443)\"], [\"netAccess(davey_mail,tcp,443)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,443)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,465)\"], [\"netAccess(davey_mail,tcp,465)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,465)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,587)\"], [\"netAccess(davey_mail,tcp,587)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,587)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,80)\"], [\"netAccess(davey_mail,tcp,80)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,80)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,davey_mail,tcp,993)\"], [\"netAccess(davey_mail,tcp,993)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(davey_mail,tcp,993)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,143)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,143)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,143)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,22)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,22)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,22)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,25)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,25)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,25)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,443)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,443)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,443)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,587)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,587)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,587)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,80)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,80)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,80)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,993)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,993)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,tcp,993)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,udp,1194)\"], [\"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,udp,1194)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(id_daa59d0a9e3b8e62c668ce17db5f7042887116cdb756589bdfa13e68bfad528c,udp,1194)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,22)\"], [\"netAccess(id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,22)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,22)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,53)\"], [\"netAccess(id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,53)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(id_f13830e368282f52c1ed27136518824588b4ba7867c3c9454d30d2888adf3a88,tcp,53)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,143)\"], [\"netAccess(mail,tcp,143)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(mail,tcp,143)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,25)\"], [\"netAccess(mail,tcp,25)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(mail,tcp,25)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,587)\"], [\"netAccess(mail,tcp,587)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(mail,tcp,587)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,mail,tcp,993)\"], [\"netAccess(mail,tcp,993)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(mail,tcp,993)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,143)\"], [\"netAccess(morris_mail,tcp,143)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,143)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,22)\"], [\"netAccess(morris_mail,tcp,22)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,22)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,25)\"], [\"netAccess(morris_mail,tcp,25)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,25)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,443)\"], [\"netAccess(morris_mail,tcp,443)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,443)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,465)\"], [\"netAccess(morris_mail,tcp,465)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,465)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,587)\"], [\"netAccess(morris_mail,tcp,587)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,587)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,80)\"], [\"netAccess(morris_mail,tcp,80)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,80)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,morris_mail,tcp,993)\"], [\"netAccess(morris_mail,tcp,993)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(morris_mail,tcp,993)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,vpn,udp,1194)\"], [\"netAccess(vpn,udp,1194)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(vpn,udp,1194)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,webserver,tcp,443)\"], [\"netAccess(webserver,tcp,443)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(webserver,tcp,443)\"]"
+    ],
+    [
+      "[\"rule\", \"direct network access\", [\"attackerLocated(attacker_0)\", \"hacl(attacker_0,webserver,tcp,80)\"], [\"netAccess(webserver,tcp,80)\"]]",
+      "[\"fact\", \"OR\", \"netAccess(webserver,tcp,80)\"]"
+    ]
+  ]
+}

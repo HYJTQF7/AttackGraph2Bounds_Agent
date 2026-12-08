@@ -1,0 +1,50 @@
+{
+ "id": "ait_native_0002",
+ "template": "ait",
+ "mode": "fidelity",
+ "tier": null,
+ "size": 17,
+ "index": 2,
+ "split": "fidelity",
+ "n_hosts": 17,
+ "roles": {
+  "inet_firewall": 1,
+  "vpn": 1,
+  "monitoring": 1,
+  "webserver": 1,
+  "mail": 1,
+  "cloud_share": 1,
+  "internal_share": 1,
+  "intranet_server": 1,
+  "internal_employee": 9
+ },
+ "n_principals": 12,
+ "n_facts": 899,
+ "n_hacl_raw": 578,
+ "n_vulnerabilities": 84,
+ "misconfigs": {
+  "stale_allow": 1
+ },
+ "n_exceptions": 0,
+ "reasons": {
+  "policy:allow": 274,
+  "same_zone:allow": 260,
+  "rule:allow": 37,
+  "policy:deny": 85,
+  "dnat:allow": 7
+ },
+ "provenance": {
+  "reach:misconfig:stale_allow": 1,
+  "reach:template": 577,
+  "derived:http": 79,
+  "A5": 30,
+  "template": 57,
+  "B3": 84,
+  "nvd": 45,
+  "A1": 7,
+  "A2": 12,
+  "A3": 4,
+  "A4": 3
+ },
+ "targets": []
+}

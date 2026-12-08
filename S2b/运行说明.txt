@@ -1,0 +1,38 @@
+S2b 早期训练与校准（事实级 CRC 主对照）：从 S2a 的 O/D/C 到图 4–7
+更新日期：2026-11-28
+
+做什么
+  按研究计划 v4 的 M3，用"只看单条事实特征"的打分器（研究计划 5.4 的主对照，不含见证结构 M1/M2，也不做溯因强制）：
+    G_up(τ)  = O ∪ D ∪ {f ∈ C : s(f) ≥ τ}
+    G_low(λ) = O ∪ {f ∈ D : s(f) ≥ τ_low^D} ∪ {f ∈ C : s(f) ≥ τ_low^C}
+  三个阈值 τ_up、τ_low^D、τ_low^C 用 CRC 在校准网络上选；多报一侧在校准集里留出的检查份上，用 WSR 置信界检查 E[多报] ≤ ε2。
+  打分器两种：gbdt（事实级特征，HistGradientBoosting，每个事实类别一个模型）、template（训练集同模板、同档、同角色级事实为真的频率）。
+  目标（goal）取被拿下的内部主机（主机级），另报推导级（任意一条结论）。两个攻击场景合在一起算网络级损失。
+
+文件
+  config/s2b_v1.yaml       网络数、阈值网格、ε、α、GBDT 参数
+  lib_s2b.py               特征、两种打分器、阈值网格
+  step1_train_tables.py    训练网络的特征表（约 1 分钟）
+  step2_train_scorers.py   训练两种打分器、定阈值网格（约 9 分钟，306 万行）
+  step3_evaluate_grid.py   校准、测试网络上沿网格求攻击图（25/50/100 台 600 个网络约 30 分钟；200 台 60 个网络单独跑）
+  step4_crc_figures.py     CRC 校准、测试集评估、图 4–6（几分钟）
+  step5_budget_curve.py    图 7：核实预算曲线（简化版，不训练策略，只演示机制）
+
+运行（项目根目录下；OMP_NUM_THREADS=1 防止多进程时 GBDT 线程过多）
+  PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S2b/step1_train_tables.py --workers 6
+  PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S2b/step2_train_scorers.py
+  OMP_NUM_THREADS=1 PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S2b/step3_evaluate_grid.py --workers 7 --tiers 25 50 100
+  OMP_NUM_THREADS=1 PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S2b/step3_evaluate_grid.py --workers 4 --tiers 200
+  PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S2b/step4_crc_figures.py            （英文图加 --lang en）
+  OMP_NUM_THREADS=1 PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S2b/step5_budget_curve.py --workers 6 --per-stratum 12
+
+输出（generate_network/s2b/）
+  tables/train/  models/  grid/  scored/  results/（crc_results.json、test_rows.jsonl、budget_rows.jsonl）  figures/  logs/
+
+依赖：在 venv 里新装了 scikit-learn（2026-11-28）。
+
+已知限制（结果里如实说明）
+  1. S1 的漏洞真值是对版本匹配候选做 10% 的哈希抽样，与任何特征无关，所以 C 里的漏洞事实对任何事实级打分器都不可预测（AUROC≈0.5）。
+  2. AIT 模板里真值本来就拿下约 85–89% 的主机，全放行只多 1.5–4 台，主机级区间几乎没有可压缩的空间。
+  3. 多报检查份每档只有 15 个网络，WSR 上置信界偏松，ε2=0.1 下各档都被标为"无信息"。
+  4. 阈值网格较粗（11 个上界点、13 个下界点），实际覆盖率比目标保守。

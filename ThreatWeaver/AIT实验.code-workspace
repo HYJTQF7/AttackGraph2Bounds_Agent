@@ -1,0 +1,70 @@
+{
+  "folders": [
+    {
+      "path": ".."
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "/home/hongyi/下载/.venv/bin/python"
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "AIT S1：最小复现",
+        "type": "process",
+        "command": "/home/hongyi/下载/.venv/bin/python",
+        "args": [
+          "-u",
+          "${workspaceFolder}/ThreatWeaver/Ait_s1_run.py",
+          "--config",
+          "${workspaceFolder}/ThreatWeaver/configs/ait_no_cve.json"
+        ],
+        "options": {
+          "cwd": "${workspaceFolder}",
+          "env": {
+            "PYTHONUNBUFFERED": "1",
+            "PYTHONHASHSEED": "0",
+            "PYTHONIOENCODING": "utf-8"
+          }
+        },
+        "presentation": {
+          "reveal": "always",
+          "focus": true,
+          "panel": "dedicated",
+          "clear": false
+        },
+        "runOptions": {
+          "instanceLimit": 1
+        },
+        "problemMatcher": []
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "AIT S1：调试",
+        "type": "debugpy",
+        "request": "launch",
+        "program": "${workspaceFolder}/ThreatWeaver/Ait_s1_run.py",
+        "python": "/home/hongyi/下载/.venv/bin/python",
+        "pythonArgs": [
+          "-u"
+        ],
+        "args": [
+          "--config",
+          "${workspaceFolder}/ThreatWeaver/configs/ait_no_cve.json"
+        ],
+        "cwd": "${workspaceFolder}",
+        "console": "integratedTerminal",
+        "env": {
+          "PYTHONUNBUFFERED": "1",
+          "PYTHONHASHSEED": "0"
+        },
+        "justMyCode": true
+      }
+    ]
+  }
+}

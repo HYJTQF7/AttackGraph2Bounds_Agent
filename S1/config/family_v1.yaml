@@ -1,0 +1,235 @@
+# S1 合成网络族 v1（拟合版）的全部参数。所有脚本只从这里读参数；改参数后重新运行生成、MulVAL、检查和报告即可。
+# 路径都相对于项目根目录 /home/hongyi/桌面/Incremental_AttackGraph_Hypergame。
+# 对应文档：~/下载/论文A_S1初始数据库生成方案.docx（2026-11-24 修订版）；
+#           "假设 A1" 等编号见 ~/下载/论文A_S1建模假设.docx。
+# 本文件只放 S1 的生成配置，每个参数一个默认值。后续阶段的内容（S2a 观测模型和 E1、S5 偏移测试、
+# 400/800 台档、E4 配置变更、参数扫描、B-mail 变体、两份数据的训练对照）不放在这里，到对应阶段另建配置（见方案第 9 节）。
+# 随机版（SOTA 式、参数不拟合）的配置在 family_random_v1.yaml，只写与本文件不同的部分。
+
+version: v1
+seed: 20261120                      # 全局随机种子；每个网络的种子由它、网络族、模板、规模档和编号派生
+output_dir: generate_network/fitted # 拟合版数据库；两个模板、提取结果和漏洞库在 generate_network/common
+parameter_mode: fitted              # fitted：参数用 AIT、CAM-LDS 拟合；random 见随机版配置
+
+# ---------------------------------------------------------------- 模板
+# 角色分三类：
+#   fixed_roles        每个网络恰好 1 台
+#   server_roles       至少 1 台；工作站以外的名额按权重分配（S1 用等权重）
+#   workstation_roles  至少 1 台；占总数的比例见 workstation_fraction
+# os_by_role 已从数据核对（A 读 facts.json，B 读 34 次运行的 os-release）；提取脚本会再读一次并比对。
+templates:
+  ait:                              # 模板 A：AIT-LDS v2.1（Kyoushi 生成）
+    dataset_glob: dataset/AIT/*_no-pcaps.zip
+    firewall_role: inet_firewall
+    fixed_roles: [inet_firewall, vpn, monitoring]
+    server_roles:                   # 相对权重
+      webserver: 1.0
+      mail: 1.0
+      cloud_share: 1.0
+      internal_share: 1.0
+      intranet_server: 1.0
+    workstation_roles: [internal_employee]
+    workstation_fraction: fit       # 每个网络取参照测试床的工作站占比（8 个测试床在 3/11 到 9/17 之间）
+    outside_principal_roles:        # 防火墙外、但作为账户主体保留的角色 -> 他们登录的角色
+      remote_employee: vpn
+    vpn_roles: [vpn]                # 只在这些角色上把 openvpn 当作 VPN 服务（logInService 规则只认 vpnService）
+    rule_min_runs: 7                # 规则须在至少 7 个测试床中出现。shaw 的 Shorewall params 指向没有主机使用的地址
+                                    # （如 $mailserver=172.24.251.90，而 mail 实际在 10.38.242.195），vpn、intranet_server 也不在任何区内，
+                                    # 属于数据集本身的不一致；其余 7 个测试床的规则完全相同
+    web_proxy: null                 # 工作站经代理上网时写 {role: ..., port: ...}
+    smb_as_nfs: true                # 假设 A5：Samba 共享按 MulVAL 的 NFS 语义建模
+    share:                          # 假设 A5 的具体构造：共享服务器、可挂载的客户端、路径和 SMB 端口
+      server_roles: [internal_share]
+      client_roles: [internal_employee, cloud_share]   # cloud_share 依据防火墙的 cloud→share SMB 规则
+      path: /srv/share
+      client_path: /mnt/share
+      nfs_ports: [[tcp, 139], [tcp, 445]]
+    os_default: ubuntu-bionic       # Ubuntu 18.04（原论文脚注写 20.04，v2.1 的 facts.json 实际是 18.04，以数据为准）
+    os_by_role: {mail: debian-stretch}   # Debian 9
+    collection_date: from_facts     # 补丁滞后 k 的参照点：参照测试床内部主机快照时间的中位日期
+    reference: random_testbed       # 每个生成网络随机抽 1 个测试床作参照（采集日、各角色的软件包列表）
+    extension_roles: [database]     # 生成器新增的角色（假设 A7）
+    variants: {}
+  attackbed:                        # 模板 B：CAM-LDS（AttackBed）
+    dataset_glob: dataset/CAM-LDS/scenario_*.zip
+    firewall_role: inetfw
+    fixed_roles: [inetfw, wazuh]
+    server_roles:
+      linuxshare: 1.0
+      reposerver: 1.0
+      videoserver: 1.0
+      docker: 1.0
+    workstation_roles: [client, adminpc]
+    workstation_fraction: from_ait  # B 只有一个拓扑，借用 A 的拟合值（随机抽一个 AIT 测试床的占比）
+    outside_principal_roles: {}
+    vpn_roles: []                   # adminpc 上的 openvpn 是客户端连接，不是 VPN 服务；B 没有 VPN（规则 14 在 B 上恒为 0）
+    rule_min_runs: 32               # 标准版：34 次运行中至少 32 次出现的规则（场景 4、7 多出的规则不进模板）
+    use_global_addresses: true      # 各次运行的地址固定、但每次只部署部分主机：合并所有运行的 IP→角色表来解析规则
+    web_proxy: {role: inetfw, port: 3128}   # 假设 A8：经代理的 http 记为到 internet 的 http 可达
+    smb_as_nfs: false               # linuxshare 是真 NFS
+    share:
+      source: template              # 导出和挂载取自 linuxshare 的 /etc/exports 和 reposerver 的挂载记录
+      nfs_ports: [[tcp, 2049], [udp, 2049]]
+    os_default: ubuntu-jammy        # Ubuntu 22.04：inetfw、adminpc、client、reposerver
+    os_by_role:
+      docker: ubuntu-noble          # Ubuntu 24.04
+      wazuh: ubuntu-noble
+      linuxshare: debian-bookworm   # Debian 12
+      videoserver: debian-bullseye  # Debian 11
+    collection_date: from_scenario  # 参照运行内部主机快照时间的中位日期
+    reference: random_run_per_role  # 每个角色从部署了它的运行里随机抽 1 次作参照
+    extension_roles: [database]
+    variants: {}                    # S1 只用标准版；B-mail 变体留作后续补充实验
+
+# 生成器新增的角色（两个模板都没有，两个模板通用）
+extension_roles:
+  database:                         # 假设 A7：抽象的数据库角色，即攻击目标
+    zone: lan
+    count: {hosts_per_instance: 50, min: 1}   # 台数 = max(1, 规模 // 50)：25、50 -> 1；100 -> 2；200 -> 4
+    counts_toward_size: true        # 计入防火墙内主机数
+    os: template_server_frequency   # OS 按模板中固定角色和服务器角色的 OS 频率抽
+    services:                       # sshd 和账户与模板里的其他服务器一样生成
+      - {program: sshd, protocol: tcp, port: 22, run_as: root, packages: [openssh-server]}
+      - {program: mysqld, protocol: tcp, port: 3306, run_as: mysql, packages: catalog}   # 包取服务目录 mysqld 的候选里第一个在该发行版有版本序列的
+
+target: {role: database, instances: all, predicate: execCode, perm: root}   # 每台数据库 db_i 的 execCode(db_i, root)
+
+# ---------------------------------------------------------------- 规模档
+# 键是防火墙以内的主机数；值是每个模板生成的网络数（两个模板合计翻倍）。
+# AIT 的 8 个测试床是同一个拓扑，算一个模板，不按测试床分配。
+tiers: {25: 400, 50: 400, 100: 400, 200: 400}
+split_fractions: {train: 0.5, calibration: 0.25, test: 0.25}
+max_networks_per_tier: null         # 试跑时可设成小数值（脚本也接受 --max-per-tier），null 表示不限
+fidelity_native:                    # 只用于统计对照（方案 5.4 第 5 项）
+  sizes: {ait: reference, attackbed: [8, 8]}   # reference：取参照测试床本身的防火墙内台数（11–17）
+  networks_per_template: 100
+  disable: [extension_roles]        # 关掉数据库角色
+
+scenarios: [external, internal_foothold]   # 假设 A6：外部攻击者；攻击者位于某台工作站
+
+# ---------------------------------------------------------------- 编号与地址（2026-11-24 按文献审查补充）
+identifiers:
+  opaque: true                      # 主机、主体都用不透露角色的编号（h0173、p042），角色只写在 network.json 里
+  host_prefix: h
+  principal_prefix: p
+address_plan:                       # 照 AIT 生成器的做法，每个网络随机定各区的地址段类别和主机地址
+  randomize: true
+  internal_classes: [a, b, c]       # a：10.X.0.0/16；b：172.16–31.X.0/16；c：192.168.X.0/23
+  inet_block: 198.18.0.0/15         # 外网区从这里随机取一个 /24，放 internet 节点和防火墙外侧地址
+provenance: true                    # 每条事实标来源：模板数据、假设 A1–A8、误配置 B1、主机例外 B2、补丁滞后 B3
+
+# ---------------------------------------------------------------- 真值生成
+services:
+  optional_service_threshold: 0.0   # 拟合版直接用参照主机的服务；该值只保留作说明
+versions:                           # 补丁滞后 k：落后"采集日当天最新版本"的补丁步数
+  reference: collection_date        # 见各模板的 collection_date；版本不会比采集日更新
+  k_distribution: fit               # 用模板中各机器实际所处的补丁位置拟合
+  k_fallback: {geometric_p: 0.5, zero_share_threshold: 0.95}   # 拟合出的 k 有 95% 以上是 0 时改用几何分布
+  per_host: true                    # 每台主机独立抽
+  fix_date: latest_cve_public_date  # 版本的发布日用"它修复的 CVE 中最晚的公开日"近似（修复不会早于 CVE 公开；Debian 优先用 DSA/DLA 发布日）
+os_ranges:
+  in_distribution: template         # S1 只用模板自己的发行版
+vulnerability_sources:
+  ubuntu-bionic: data/Ubuntu_18.04_CVE/com.ubuntu.bionic.cve.oval.xml.bz2
+  ubuntu-jammy: dataset/OVAL/ubuntu/com.ubuntu.jammy.cve.oval.xml.bz2
+  ubuntu-noble: dataset/OVAL/ubuntu/com.ubuntu.noble.cve.oval.xml.bz2
+  debian-stretch: dataset/OVAL/debian/osv/Debian_9_all.zip
+  debian-bullseye: dataset/OVAL/debian/osv/Debian_11_all.zip
+  debian-bookworm: dataset/OVAL/debian/osv/Debian_12_all.zip
+  debian_tracker: dataset/OVAL/debian/debian_security_tracker.json   # 只用来读 urgency（unimportant 的丢弃）
+  nvd_glob: dataset/NVD/nvdcve-2.0-*.json.gz
+debian_versions: {debian-stretch: '9', debian-bullseye: '11', debian-bookworm: '12'}
+vulnerabilities:
+  fixed_only: true                  # 只用有修复版本的条目；没有修复版本（含"可能受影响"）的不随补丁变化，不纳入
+  candidate_inclusion_probability: 0.1   # 沿用既有冻结的 10% 候选纳入配置（data_preprocessing/sampling.py 的 selected）
+  candidate_inclusion_seed: 42
+  drop_priorities: [negligible, unimportant]
+  remote_client:                    # 假设 A1：三条都满足时标为 remoteClient
+    packages: client_packages       # 取 service_catalog.yaml 的 client_packages
+    cvss_av: N
+    cvss_ui: R
+    description_keywords: [crafted web page, crafted website, crafted html, crafted document,
+                           crafted file, crafted pdf, crafted image, crafted font, crafted email,
+                           crafted message]
+policy:
+  host_exception_rate: 0.05         # 文档里登记的主机级例外（U 和 F* 都有）
+  misconfig_rate: 0.10              # 每台防火墙内主机出现一条误配置的概率 ρ（只在 F* 里）
+  misconfig_type_weights:
+    broad: 0.30                     # 文档规则在实际配置里端口放得过宽
+    stale_allow: 0.40               # 下线后没删、文档里没有的放行
+    not_implemented: 0.15           # 文档里有、实际没实现（U 多放行）
+    lateral_ssh: 0.15               # 类似 CAM-LDS 场景 4：dmz -> lan 主机的 SSH 放行
+  dnat_backend: first_instance      # 同一角色有多台时，DNAT 只转发到第一台（一个公网端口只能对应一个后端）
+accounts:                           # 身份层不建模：账户照模板生成，不做跨主机复用，也没有域控
+  ssh_admin_probability: 0.25       # 模板没有统计值时用（模板 A 用参照测试床的 ssh_admin 比例）
+  share_group_count_probs: [0.2, 0.6, 0.2]   # 模板没有统计值时用（模板 A 用 8 个测试床的共享组个数分布）
+  share_groups: [admin, employees, management, accounting]
+  incompetent_probability: 0.3      # 假设 A2
+  writable_webroot_probability: 0.3 # 假设 A4（共享目录对所属组成员可写，不另设概率）
+  nfs_mount: {source: template, fallback_probability: 0.6}   # 模板 A 没有挂载记录，用 0.6；成员挂载为可写，非成员为只读
+  remote_employee_ratio: 0.8        # 模板没有统计值时用（模板 A 用参照测试床的远程员工数 / 工作站数）
+
+# 观测模型（从 F* 生成 L 和 U）不属于 S1，移到 S2a，到时单独建配置；默认值记在方案第 9 节。
+# S1 每个网络另存文档化策略（误配置注入前），供 S2a 构造 U。
+
+# ---------------------------------------------------------------- S1 最后一步：检查网络没有错（方案 5.4）
+host_firewall: {default: disabled}  # 所有主机的本机防火墙都关闭，作为生成的事实写出（建模假设 K6）
+checks:
+  reproduce_real:                   # 第 2 项：复现真实网络
+    testbeds: [russellmitchell, attackbed_per_run]   # AttackBed 按每次运行分别复现
+    disable: [extension_roles, misconfig, host_exceptions, random_sampling]
+    scope: inside_firewall_plus_internet   # 外部主机并入 internet 节点或作为账户主体；VPN 隧道地址不比较
+    compare_level: raw_ports        # 比较（源, 目的, 协议, 端口）；A5、A8 的转换放到比较之后
+    host_firewall_evidence:         # 真实数据里缺的本机防火墙信息按证据补齐，作为输入交给 NetworkModel
+      servers: ufw_enabled_no       # 服务器有 ENABLED=no
+      mail: no_ufw_no_iptables_loader
+      vpn: iptables_all_accept
+      workstations: assumed_disabled   # ufw 配置未采集；版本和服务状态与已关闭的服务器相同，Ubuntu 默认关闭
+  round_trip:                       # 第 3 项：每个生成网络都把完整配置交给 NetworkModel，与生成器真值表逐条对照
+    all_networks: true
+    independent_truth_table: true   # 生成器的真值表用独立代码计算，不调用 NetworkModel
+    unknown_counts_as_error: true
+    in_memory_reader: true          # 给 NetworkModel 加从内存读配置的入口，不改判定逻辑
+    equivalent_rendering: true      # 再写一份语义等价、写法不同的配置（拆主机列表、换序、加重复规则、改端口写法），结果必须完全一样
+    equivalent_rendering_fraction: 0.1   # 等价写法只抽 10% 的网络做（按网络编号确定性抽取）；全部做会让第 5 步的耗时翻倍
+    report_decision_reasons: true   # 统计 NetworkModel 各类判定原因的次数，说明数据覆盖了检查程序的哪些分支
+    store: mismatches_only
+    workers: 4
+  shorewall_subset:                 # 第 4 项：生成器只输出 NetworkModel 支持的写法（误配置注入也一样）
+    actions: [ACCEPT, DROP, REJECT, DNAT, SSH/ACCEPT, DNS/ACCEPT, Ping/ACCEPT]
+    extra_conditions: false
+    selector_forbidden: ['!', '+', '[', ']']
+    out_of_scope:                   # 明确不支持、因而不生成的写法（提取时丢弃并写进核对清单）
+      - 带端口转换的 DNAT（如 dmz:IP:22 tcp 2222）
+      - 引用不在角色集合中的主机的规则（如 $KAFKA）
+      - 源端口、原目的地址、限速等额外条件
+      - 主机本机防火墙规则（K6：全部关闭）
+    scope_note: 只检查有服务监听的端点，因为 MulVAL 的 hacl 只用到这些端口；只有一台区防火墙，没有链路故障维度
+  vulnerability_recheck: {dedup_by: [distribution, package, version]}   # 补充检查：Ubuntu 用现有 OVAL 匹配代码按测试逐条重算；Debian 独立重读 OSV
+  format_check: true                # 补充检查：引用的主机、账户、服务都存在；每个场景都被 MulVAL 跑完
+
+# ---------------------------------------------------------------- 报告（只作报告，不作验收关卡）
+report:
+  rule_coverage:
+    target_trigger_range: [0.3, 0.8]   # 每条规则希望在 30%–80% 的网络里触发
+    group_by_source: true              # 按"模板数据就能触发"和"靠哪条假设"分组
+  network_diversity:                   # 说明同一模板的网络不是复制品；按模板和规模档分别报告
+    target_compromised_fraction: true  # 至少一台数据库能被拿到 root 的网络占比
+    shortest_attack_steps_to_db: true  # 到数据库的最短攻击步数的分布
+    compromised_host_fraction: true    # 被拿下（execCode）的主机占比的分布
+    pairwise_fact_jaccard:
+      canonicalize_hosts: role         # 主机编号换成角色名后比较事实多重集
+      pairs_per_template_tier: 1000
+    exact_duplicates: true             # 换成角色名后 F* 完全相同的网络数，应为 0
+  template_predictability:             # 2026-11-24 补充：角色级事实中，在同一模板同一档 ≥95% 的网络里都出现的比例
+    threshold: 0.95
+  fidelity:
+    baseline_family: random            # 统计对照时把随机版并排列出，作为基线
+    metrics: [services_per_host, vulnerability_candidates_per_host, reachable_pair_fraction]
+
+# ---------------------------------------------------------------- MulVAL
+mulval:
+  workers: 4                        # 同时运行的网络数
+  timeout_seconds: 600
+  keep_answers: true                # 保存 M(F*) 的全部结论（S2a 统计 E1、S2b 校准会用到）
+  fact_sets: [F_star]               # S1 只跑 F*；每个网络 2 个攻击场景，共 2 次

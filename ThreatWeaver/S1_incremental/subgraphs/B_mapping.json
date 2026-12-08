@@ -1,0 +1,51 @@
+{
+  "group": "B",
+  "before": "P2",
+  "after": "P3",
+  "log_ids": [
+    "L02",
+    "L03",
+    "L04"
+  ],
+  "context_trace": {
+    "phase": "P2",
+    "conditions": [
+      "attackerLocated(attacker_0)",
+      "hacl(attacker_0,ip_91_189_91_39,tcp,80)"
+    ],
+    "rule": "direct network access",
+    "conclusions": [
+      "netAccess(ip_91_189_91_39,tcp,80)"
+    ]
+  },
+  "all_verified_group_log_ids": [
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "L10"
+  ],
+  "crop_note": "B 只展示 L02-L04 三条代表分支；其余已核验日志在 P3 完整图中带编号。",
+  "before_nodes_edges": [
+    4,
+    3
+  ],
+  "after_nodes_edges": [
+    13,
+    12
+  ],
+  "display_aliases": {
+    "attacker_0": "attacker",
+    "intranet_server": "intranet",
+    "webserver": "web",
+    "davey_mail": "davey",
+    "morris_mail": "morris",
+    "inet-firewall": "firewall",
+    "inet-dns": "dns"
+  },
+  "sampling_note": "purposive examples of newly derived branches; not random accuracy sampling"
+}

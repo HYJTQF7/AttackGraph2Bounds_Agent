@@ -1,0 +1,117 @@
+# 服务目录：把数据集里的监听进程名或 systemd 服务名映射成 MulVAL 的服务事实。
+#
+# 每项字段：
+#   program   MulVAL 里的程序名。sshd 和 vpnService 必须照写，logInService 规则只认这两个名字。
+#   process   监听进程名（AIT 的 tcp_listen/udp_listen 里的 name）
+#   unit      systemd 服务名（没有监听信息时用，例如 CAM-LDS），不含 .service
+#   ports     没有监听信息时使用的默认端口 [[协议, 端口], ...]
+#   run_as    没有监听信息时使用的运行账户
+#   category  web / mail / file / nfs / login / vpn / proxy / db / dns / monitor / remote_desktop / other
+#   packages  可能提供该程序的二进制包名，按顺序取第一个在主机上装了的；用于查版本和漏洞
+#   network   false 表示默认只监听本机，不生成 networkServiceInfo
+#             （family_v1.yaml 的数据库角色把 mysqld 改成对内网监听 3306）
+
+services:
+  - {program: sshd, process: [sshd], unit: [ssh, sshd], ports: [[tcp, 22]], run_as: root,
+     category: login, packages: [openssh-server]}
+  - {program: vpnService, process: [openvpn], unit: ["openvpn@udp-1194", openvpn, "openvpn-server@server"],
+     ports: [[udp, 1194]], run_as: root, category: vpn, packages: [openvpn]}
+  - {program: apache2, process: [apache2, httpd], unit: [apache2], ports: [[tcp, 80], [tcp, 443]],
+     run_as: www-data, category: web, packages: [apache2-bin, apache2]}
+  - {program: nginx, process: [nginx], unit: [nginx], ports: [[tcp, 80], [tcp, 443]], run_as: www-data,
+     category: web, packages: [nginx-core, nginx]}
+  - {program: zoneminder, process: [zmc, zmdc.pl], unit: [zoneminder], ports: [[tcp, 80]], run_as: www-data,
+     category: web, packages: [zoneminder]}
+  - {program: dovecot, process: [dovecot], unit: [dovecot], ports: [[tcp, 143], [tcp, 993], [tcp, 110], [tcp, 995]],
+     run_as: root, category: mail, packages: [dovecot-core]}
+  - {program: exim, process: [exim4], unit: [exim4], ports: [[tcp, 25], [tcp, 465], [tcp, 587]],
+     run_as: Debian-exim, category: mail, packages: [exim4-daemon-light, exim4-daemon-heavy, exim4-base]}
+  - {program: postfix, process: [master, postfix], unit: [postfix, "postfix@-"], ports: [[tcp, 25], [tcp, 587]],
+     run_as: root, category: mail, packages: [postfix]}
+  - {program: smbd, process: [smbd], unit: [smbd, smb], ports: [[tcp, 139], [tcp, 445]], run_as: root,
+     category: file, packages: [samba]}
+  - {program: nmbd, process: [nmbd], unit: [nmbd], ports: [[udp, 137], [udp, 138]], run_as: root,
+     category: file, packages: [samba]}
+  - {program: nfsd, process: [rpc.mountd, nfsd], unit: [nfs-server, nfs-kernel-server, nfs-mountd],
+     ports: [[tcp, 2049], [udp, 2049]], run_as: root, category: nfs, packages: [nfs-kernel-server]}
+  - {program: rpcbind, process: [rpcbind], unit: [rpcbind], ports: [[tcp, 111], [udp, 111]], run_as: root,
+     category: nfs, packages: [rpcbind]}
+  - {program: squid, process: [squid], unit: [squid], ports: [[tcp, 3128]], run_as: proxy,
+     category: proxy, packages: [squid]}
+  - {program: mysqld, process: [mysqld, mariadbd], unit: [mariadb, mysql], ports: [[tcp, 3306]], run_as: mysql,
+     category: db, packages: [mariadb-server-10.1, mariadb-server-10.3, mariadb-server-10.5, mariadb-server-10.6,
+     mariadb-server-10.11, mariadb-server-core, mysql-server-5.7, mysql-server-8.0], network: false}
+  - {program: named, process: [named], unit: [named, bind9], ports: [[udp, 53], [tcp, 53]], run_as: bind,
+     category: dns, packages: [bind9]}
+  - {program: ntpd, process: [ntpd], unit: [ntp], ports: [[udp, 123]], run_as: ntp, category: other,
+     packages: [ntp]}
+  - {program: x11vnc, process: [x11vnc], unit: [x11vnc], ports: [[tcp, 5900]], run_as: root,
+     category: remote_desktop, packages: [x11vnc]}
+  - {program: vncserver, process: [Xtigervnc, Xvnc, Xtightvnc], unit: [vncserver, "vncserver@:1"],
+     ports: [[tcp, 5901]], run_as: root, category: remote_desktop,
+     packages: [tigervnc-standalone-server, tightvncserver]}
+  - {program: xrdp, process: [xrdp], unit: [xrdp], ports: [[tcp, 3389]], run_as: root,
+     category: remote_desktop, packages: [xrdp]}
+  - {program: puppetserver, process: [], unit: [puppetserver], ports: [[tcp, 8140]], run_as: puppet,
+     category: other, packages: [puppetserver]}
+  - {program: wazuh_manager, process: [wazuh-remoted, wazuh-authd], unit: [wazuh-manager],
+     ports: [[tcp, 1514], [tcp, 1515]], run_as: root, category: monitor, packages: [wazuh-manager]}
+  - {program: elasticsearch, process: [], unit: [elasticsearch], ports: [[tcp, 9200]], run_as: elasticsearch,
+     category: monitor, packages: [elasticsearch]}
+  - {program: kibana, process: [], unit: [kibana], ports: [[tcp, 5601]], run_as: kibana,
+     category: monitor, packages: [kibana]}
+  - {program: logstash, process: [], unit: [logstash], ports: [[tcp, 5044]], run_as: logstash,
+     category: monitor, packages: [logstash]}
+  - {program: kafka, process: [], unit: [kafka], ports: [[tcp, 9092]], run_as: kafka, category: other,
+     packages: []}
+
+# 监听这些进程不算网络服务（只是客户端或本机组件）
+skip_processes: [dhclient, systemd-resolve, systemd-resolved, systemd-network, chronyd, avahi-daemon,
+                 cupsd, cups-browsed, rpc.statd, master-local, java-local]
+
+# Debian 漏洞数据（OSV）按源码包登记；这里给出二进制包到源码包的对应。Ubuntu OVAL 直接用二进制包名。
+debian_source:
+  openssh-server: openssh
+  openvpn: openvpn
+  apache2-bin: apache2
+  apache2: apache2
+  nginx-core: nginx
+  nginx: nginx
+  zoneminder: zoneminder
+  dovecot-core: dovecot
+  exim4-daemon-light: exim4
+  exim4-daemon-heavy: exim4
+  exim4-base: exim4
+  postfix: postfix
+  samba: samba
+  nfs-kernel-server: nfs-utils
+  rpcbind: rpcbind
+  squid: squid
+  mariadb-server-10.1: mariadb-10.1
+  mariadb-server-10.3: mariadb-10.3
+  mariadb-server-10.5: mariadb-10.5
+  mariadb-server-core: mariadb
+  bind9: bind9
+  ntp: ntp
+  x11vnc: x11vnc
+  tigervnc-standalone-server: tigervnc
+  tightvncserver: tightvnc
+  xrdp: xrdp
+  sudo: sudo
+  policykit-1: policykit-1
+  polkitd: policykit-1
+  pkexec: policykit-1
+  firefox-esr: firefox-esr
+  firefox: firefox
+  thunderbird: thunderbird
+  libreoffice-core: libreoffice
+  evince: evince
+
+# 工作站上的客户端程序，按包名识别；MulVAL 里的程序名取冒号后面的值。
+# 用途：remoteClient 判定（假设 A1）和 accessMaliciousInput 结论的查询绑定 gt_client。
+# 不写 clientProgram 事实：它不在任何生效规则里。
+client_packages: {firefox: firefox, firefox-esr: firefox, thunderbird: thunderbird,
+                  libreoffice-core: libreoffice, evince: evince}
+
+# 可本地提权的软件（vulExists 的 localExploit 主要来自这些包）；MulVAL 程序名取冒号后面的值
+local_packages: {sudo: sudo, policykit-1: polkit, polkitd: polkit, pkexec: polkit}

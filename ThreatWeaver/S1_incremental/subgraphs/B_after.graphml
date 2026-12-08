@@ -1,0 +1,138 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d5" for="edge" attr.name="is_new_in_phase" attr.type="boolean" />
+  <key id="d4" for="node" attr.name="sample_log" attr.type="string" />
+  <key id="d3" for="node" attr.name="display_fact" attr.type="string" />
+  <key id="d2" for="node" attr.name="is_new_in_phase" attr.type="boolean" />
+  <key id="d1" for="node" attr.name="dtype" attr.type="string" />
+  <key id="d0" for="node" attr.name="fact" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="45">
+      <data key="d0">netAccess(webserver,tcp,80)</data>
+      <data key="d1">OR</data>
+      <data key="d2">True</data>
+      <data key="d3">netAccess(webserver,tcp,80)</data>
+      <data key="d4" />
+    </node>
+    <node id="24">
+      <data key="d0">netAccess(ip_91_189_91_39,tcp,80)</data>
+      <data key="d1">OR</data>
+      <data key="d2">False</data>
+      <data key="d3">netAccess(ip_91_189_91_39,tcp,80)</data>
+      <data key="d4" />
+    </node>
+    <node id="25">
+      <data key="d0">hacl(attacker_0,ip_91_189_91_39,tcp,80)</data>
+      <data key="d1">LEAF</data>
+      <data key="d2">False</data>
+      <data key="d3">hacl(attacker_0,ip_91_189_91_39,tcp,80)</data>
+      <data key="d4">L01</data>
+    </node>
+    <node id="30">
+      <data key="d0">netAccess(vpn,udp,1194)</data>
+      <data key="d1">OR</data>
+      <data key="d2">True</data>
+      <data key="d3">netAccess(vpn,udp,1194)</data>
+      <data key="d4" />
+    </node>
+    <node id="23">
+      <data key="d0">direct network access</data>
+      <data key="d1">AND</data>
+      <data key="d2">False</data>
+      <data key="d3">direct network access</data>
+      <data key="d4" />
+    </node>
+    <node id="44">
+      <data key="d0">direct network access</data>
+      <data key="d1">AND</data>
+      <data key="d2">True</data>
+      <data key="d3">direct network access</data>
+      <data key="d4" />
+    </node>
+    <node id="3">
+      <data key="d0">attackerLocated(attacker_0)</data>
+      <data key="d1">LEAF</data>
+      <data key="d2">False</data>
+      <data key="d3">attackerLocated(attacker_0)</data>
+      <data key="d4" />
+    </node>
+    <node id="29">
+      <data key="d0">direct network access</data>
+      <data key="d1">AND</data>
+      <data key="d2">True</data>
+      <data key="d3">direct network access</data>
+      <data key="d4" />
+    </node>
+    <node id="125">
+      <data key="d0">browsing a malicious website</data>
+      <data key="d1">AND</data>
+      <data key="d2">True</data>
+      <data key="d3">browsing a malicious website</data>
+      <data key="d4" />
+    </node>
+    <node id="46">
+      <data key="d0">hacl(attacker_0,webserver,tcp,80)</data>
+      <data key="d1">LEAF</data>
+      <data key="d2">True</data>
+      <data key="d3">hacl(attacker_0,webserver,tcp,80)</data>
+      <data key="d4">L04</data>
+    </node>
+    <node id="126">
+      <data key="d0">maliciousInput(intranet_server)</data>
+      <data key="d1">OR</data>
+      <data key="d2">True</data>
+      <data key="d3">maliciousInput(intranet_server)</data>
+      <data key="d4" />
+    </node>
+    <node id="127">
+      <data key="d0">hacl(intranet_server,attacker_0,tcp,80)</data>
+      <data key="d1">LEAF</data>
+      <data key="d2">True</data>
+      <data key="d3">hacl(intranet_server,attacker_0,tcp,80)</data>
+      <data key="d4">L02</data>
+    </node>
+    <node id="31">
+      <data key="d0">hacl(attacker_0,vpn,udp,1194)</data>
+      <data key="d1">LEAF</data>
+      <data key="d2">True</data>
+      <data key="d3">hacl(attacker_0,vpn,udp,1194)</data>
+      <data key="d4">L03</data>
+    </node>
+    <edge source="25" target="23">
+      <data key="d5">False</data>
+    </edge>
+    <edge source="23" target="24">
+      <data key="d5">False</data>
+    </edge>
+    <edge source="44" target="45">
+      <data key="d5">True</data>
+    </edge>
+    <edge source="3" target="23">
+      <data key="d5">False</data>
+    </edge>
+    <edge source="3" target="29">
+      <data key="d5">True</data>
+    </edge>
+    <edge source="3" target="44">
+      <data key="d5">True</data>
+    </edge>
+    <edge source="3" target="125">
+      <data key="d5">True</data>
+    </edge>
+    <edge source="29" target="30">
+      <data key="d5">True</data>
+    </edge>
+    <edge source="125" target="126">
+      <data key="d5">True</data>
+    </edge>
+    <edge source="46" target="44">
+      <data key="d5">True</data>
+    </edge>
+    <edge source="127" target="125">
+      <data key="d5">True</data>
+    </edge>
+    <edge source="31" target="29">
+      <data key="d5">True</data>
+    </edge>
+  </graph>
+</graphml>

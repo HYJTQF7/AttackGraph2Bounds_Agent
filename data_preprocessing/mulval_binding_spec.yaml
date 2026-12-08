@@ -1,0 +1,169 @@
+# Maintained argument semantics; active rule heads are extracted from interaction_rules.P.
+# Examples illustrate syntax, not confirmed AIT attacks. Empty config lists mean missing evidence, not false labels.
+schema_version: 2
+filter_semantics: "The filter and construction strings document the selection logic implemented in build_binding_views(); they are not executable expressions. The binder reads config values and data_bindings fields explicitly."
+config:
+  privilege_levels: [user, root]
+  include_service_run_as: true
+  access_modes: [read, write, execute]
+  login_programs: [sshd, vpnService]
+  allowed_host_entity_kinds: [configured_host, unresolved_address]
+  principals: []
+  accounts: []
+  file_permissions: []
+  file_access_targets: []
+  client_applications: []
+  notes:
+    - "user/root are explicit privilege abstractions; user does not establish the existence of a real account named user."
+    - "A known service run_as may extend the privilege domain of that host; it does not establish principal identity or credential compromise."
+    - "Populate principals, accounts, file_permissions and client_applications only with records supported by source references."
+    - "Preserve the literal atoms httpProtocol, httpPort, nfsProtocol and nfsPort; do not silently replace them with concrete protocols or ports."
+binding_views:
+  candidate_hosts:
+    sources: [CNS.hosts]
+    fields: [host_id]
+    filter: "Keep hosts whose entity_kind belongs to config.allowed_host_entity_kinds."
+  execution_candidates:
+    sources: [CNS.hosts, config.privilege_levels, CNS.hosts.services.run_as]
+    fields: [host_id, privilege]
+    construction: "Combine each eligible host with config.privilege_levels; when enabled, add nonempty run_as values from verified services on that same host."
+  candidate_endpoints:
+    sources: [CNS.hosts.services, CNS.observed_flows, CNS.accessibility]
+    fields: [host_id, protocol, port, evidence, policy_status, service_verified, observed]
+    key: [host_id, protocol, port]
+    construction: "Union verified non-loopback services, observed destinations and accessibility destinations; merge evidence by endpoint key. Bind all arguments from the same record and retain deny/unknown status."
+  login_endpoints:
+    sources: [CNS.hosts.services]
+    fields: [host_id, protocol, port]
+    filter: "Keep verified services whose program belongs to config.login_programs and whose bind_scope is neither loopback nor unknown. Traffic to port 22 alone does not establish an sshd service."
+  vulnerability_records:
+    sources: [CNS.vulnerabilities]
+    fields: [host_id, cve_id, program, exploit_method, impact_type]
+    key: [host_id, cve_id, program, exploit_method, impact_type]
+  vulnerability_service_conditions:
+    sources: [CNS.vulnerabilities, CNS.hosts.services]
+    fields: [host_id, cve_id, program, exploit_method, impact_type, service_id, protocol, port, run_as, service_verified]
+    join_on: [host_id, program]
+    construction: "Join vulnerabilities and host services on host_id and program; preserve service verification status. These are candidate rule conditions, not proof of exploitability or attack success."
+  principals:
+    sources: [config.principals, config.accounts, config.client_applications]
+    fields: [principal_id]
+    filter: "Require a nonempty principal_id and source_refs. Do not infer principals from IP addresses, local account names or service run_as values."
+  accounts:
+    sources: [config.accounts]
+    fields: [principal_id, host_id, account]
+    filter: "Require an eligible host_id, principal_id, local account and source_refs in the same explicit account mapping record."
+  file_permissions:
+    sources: [config.file_permissions]
+    fields: [host_id, account, access, path]
+    filter: "Require an eligible host_id, account, path, access in config.access_modes and source_refs from the same file permission record."
+  file_access_targets:
+    sources: [config.file_permissions, config.file_access_targets]
+    fields: [host_id, access, path]
+    filter: "Require an eligible host_id, path, access in config.access_modes and source_refs. Construct prediction targets without asserting that the attacker has obtained the recorded file permissions."
+  client_applications:
+    sources: [config.client_applications]
+    fields: [host_id, principal_id, program]
+    filter: "Require an eligible host_id, principal_id, program and source_refs from the same client application record."
+decoder_contract:
+  schema_role: "Define output predicates and ordered argument slots; the schema does not provide ground-truth labels."
+  prediction_order: "Predict a predicate label_id, then score or select valid candidate records from its associated view."
+  endpoint_binding: "Bind host, protocol and port from one endpoint record; do not independently combine the three domains."
+  evidence_status: "Observed traffic does not imply permission; allow does not imply service_verified. Do not automatically remove deny candidates."
+  output_status: "Keep candidate_status as unknown and store model scores separately as prediction_score."
+  rule_context: "Unify rule-body variables by name and preserve head constants. Select unbound slots from supported typed domains; otherwise return partial and do not export a ground fact."
+  missing_data: "Missing principal, file permission or client records produce empty candidate sets; an empty set is not a negative label."
+  label_source: "Build supervision separately from MulVAL outputs or verified annotations; never use successful derived facts to populate candidate domains."
+  completeness: "Finite candidates are limited by the CNS fields and explicit extension records; they do not exhaust all possible groundings of the original rules."
+  serialization: "Use stable CNS IDs internally. Explicitly map IDs to engine constants and escape Prolog terms before export; never concatenate raw hash IDs into source code."
+derived_facts:
+  - derived_fact: execCode
+    arity: 2
+    meaning: "The attacker can execute code on the target host with the specified privilege or local account identity."
+    arg_names: [host, privilege]
+    arg_types: [HostID, PrivilegeLevel]
+    arg_domains: {host: CNS.hosts.host_id, privilege: execution_candidates.privilege}
+    arg_constraints: [host_exists, same_record, privilege_in_host_domain]
+    data_bindings: {host: 'execution_candidates[].host_id', privilege: 'execution_candidates[].privilege'}
+    candidate_view: execution_candidates
+    example: 'execCode(webserver,root).'
+  - derived_fact: netAccess
+    arity: 3
+    meaning: "The attacker can access the target host over the specified protocol and destination port; the source host is supplied by the attack-path context."
+    arg_names: [host, protocol, port]
+    arg_types: [HostID, Protocol, Port]
+    arg_domains: {host: candidate_endpoints.host_id, protocol: candidate_endpoints.protocol, port: candidate_endpoints.port}
+    arg_constraints: [host_exists, same_endpoint_record, valid_port, preserve_policy_status]
+    data_bindings: {host: 'candidate_endpoints[].host_id', protocol: 'candidate_endpoints[].protocol', port: 'candidate_endpoints[].port'}
+    candidate_view: candidate_endpoints
+    example: 'netAccess(webserver,tcp,443).'
+  - derived_fact: canAccessHost
+    arity: 1
+    meaning: "The attacker can access the target host through code execution or a reachable login service, without specifying a privilege level."
+    arg_names: [host]
+    arg_types: [HostID]
+    arg_domains: {host: CNS.hosts.host_id}
+    arg_constraints: [host_exists, same_record]
+    data_bindings: {host: 'candidate_hosts[].host_id'}
+    candidate_view: candidate_hosts
+    example: 'canAccessHost(webserver).'
+  - derived_fact: logInService
+    arity: 3
+    meaning: "The target host has a login service recognized by the rules; this alone does not establish successful authentication or possession of credentials."
+    arg_names: [host, protocol, port]
+    arg_types: [HostID, Protocol, Port]
+    arg_domains: {host: login_endpoints.host_id, protocol: login_endpoints.protocol, port: login_endpoints.port}
+    arg_constraints: [host_exists, same_endpoint_record, valid_port, verified_login_service]
+    data_bindings: {host: 'login_endpoints[].host_id', protocol: 'login_endpoints[].protocol', port: 'login_endpoints[].port'}
+    candidate_view: login_endpoints
+    example: 'logInService(webserver,tcp,22).'
+  - derived_fact: accessFile
+    arity: 3
+    meaning: "The attacker can access a file or directory on the target host using the specified access mode."
+    arg_names: [host, access, path]
+    arg_types: [HostID, AccessMode, FilePath]
+    arg_domains: {host: file_access_targets.host_id, access: config.access_modes, path: file_access_targets.path}
+    arg_constraints: [host_exists, same_file_record, access_in_domain, path_has_evidence]
+    data_bindings: {host: 'file_access_targets[].host_id', access: 'file_access_targets[].access', path: 'file_access_targets[].path'}
+    candidate_view: file_access_targets
+    example: "accessFile(webserver,read,'/var/www/html/index.html')."
+  - derived_fact: canAccessFile
+    arity: 4
+    meaning: "A local account on the specified host has the stated file permission; this does not itself establish attacker accessFile capability."
+    arg_names: [host, account, access, path]
+    arg_types: [HostID, LocalAccount, AccessMode, FilePath]
+    arg_domains: {host: file_permissions.host_id, account: file_permissions.account, access: config.access_modes, path: file_permissions.path}
+    arg_constraints: [host_exists, same_file_record, access_in_domain, path_has_evidence]
+    data_bindings: {host: 'file_permissions[].host_id', account: 'file_permissions[].account', access: 'file_permissions[].access', path: 'file_permissions[].path'}
+    candidate_view: file_permissions
+    example: "canAccessFile(webserver,'www-data',read,'/var/www/html/index.html')."
+  - derived_fact: principalCompromised
+    arity: 1
+    meaning: "An identity principal is compromised; that principal may map to different local accounts on multiple hosts."
+    arg_names: [principal]
+    arg_types: [PrincipalID]
+    arg_domains: {principal: principals.principal_id}
+    arg_constraints: [same_record, principal_has_evidence]
+    data_bindings: {principal: 'principals[].principal_id'}
+    candidate_view: principals
+    example: 'principalCompromised(alice).'
+  - derived_fact: accessMaliciousInput
+    arity: 3
+    meaning: "A client program used by a principal on the specified host encounters malicious input, as modeled by the rules."
+    arg_names: [host, principal, program]
+    arg_types: [HostID, PrincipalID, Program]
+    arg_domains: {host: client_applications.host_id, principal: client_applications.principal_id, program: client_applications.program}
+    arg_constraints: [host_exists, same_client_record, principal_has_evidence, program_has_evidence]
+    data_bindings: {host: 'client_applications[].host_id', principal: 'client_applications[].principal_id', program: 'client_applications[].program'}
+    candidate_view: client_applications
+    example: 'accessMaliciousInput(workstation,alice,firefox).'
+  - derived_fact: vulExists
+    arity: 5
+    meaning: "A vulnerability applies to a program on a host, supplied as input or derived by tuple expansion or library dependency propagation; exploitation is not implied."
+    arg_names: [host, cve_id, program, exploit_method, impact_type]
+    arg_types: [HostID, CVEID, Program, ExploitMethod, ImpactType]
+    arg_domains: {host: vulnerability_records.host_id, cve_id: vulnerability_records.cve_id, program: vulnerability_records.program, exploit_method: vulnerability_records.exploit_method, impact_type: vulnerability_records.impact_type}
+    arg_constraints: [host_exists, same_vulnerability_record, cve_has_evidence, program_has_evidence]
+    data_bindings: {host: 'vulnerability_records[].host_id', cve_id: 'vulnerability_records[].cve_id', program: 'vulnerability_records[].program', exploit_method: 'vulnerability_records[].exploit_method', impact_type: 'vulnerability_records[].impact_type'}
+    candidate_view: vulnerability_records
+    example: "vulExists('inet-firewall','CVE-2022-0934',dnsmasq,remoteExploit,denialOfService)."

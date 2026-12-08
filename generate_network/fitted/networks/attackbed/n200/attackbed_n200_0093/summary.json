@@ -1,0 +1,63 @@
+{
+ "id": "attackbed_n200_0093",
+ "template": "attackbed",
+ "mode": "tier",
+ "tier": 200,
+ "size": 200,
+ "index": 93,
+ "split": "train",
+ "n_hosts": 200,
+ "roles": {
+  "inetfw": 1,
+  "wazuh": 1,
+  "database": 4,
+  "linuxshare": 19,
+  "reposerver": 27,
+  "videoserver": 26,
+  "docker": 22,
+  "client": 47,
+  "adminpc": 53
+ },
+ "n_principals": 100,
+ "n_facts": 86798,
+ "n_hacl_raw": 71046,
+ "n_vulnerabilities": 185,
+ "misconfigs": {
+  "not_implemented": 1,
+  "stale_allow": 12,
+  "broad": 4,
+  "lateral_ssh": 1
+ },
+ "n_exceptions": 6,
+ "reasons": {
+  "policy:allow": 23044,
+  "rule:allow": 6178,
+  "same_zone:allow": 41822,
+  "policy:deny": 48754,
+  "dnat:allow": 2
+ },
+ "provenance": {
+  "reach:template": 71023,
+  "derived:http": 8213,
+  "derived:nfs": 2888,
+  "reach:exception": 6,
+  "reach:misconfig:stale_allow": 12,
+  "reach:misconfig:broad": 4,
+  "reach:misconfig:lateral_ssh": 1,
+  "A8": 47,
+  "template": 4168,
+  "A7": 8,
+  "B3": 185,
+  "nvd": 48,
+  "A1": 2,
+  "A2": 100,
+  "A3": 53,
+  "A4": 40
+ },
+ "targets": [
+  "h0197",
+  "h0170",
+  "h0175",
+  "h0083"
+ ]
+}

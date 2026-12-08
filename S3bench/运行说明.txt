@@ -1,0 +1,59 @@
+S3bench 专项压力测试场景（stress benchmark）：专门放大 S2a/S2b 暴露的三个问题
+更新日期：2026-11-29
+
+为什么要有这个场景
+  S2b 暴露了三个问题：
+    1. S1 的漏洞真值是对版本匹配候选做 10% 哈希抽样，与任何特征无关，所以任何打分器在漏洞事实上 AUROC≈0.5；
+    2. 文档漂移太轻，按文档的图（传统 MulVAL）几乎就是真值，看不出部分可观测的代价；
+    3. 图 7 的核实排序优势只在一个轻场景上演示过。
+  S3bench 在 S1 fitted 网络上（拓扑、服务、软件版本、真实防火墙规则都不变）只换两样东西：
+    漏洞真值：每个网络、每个角色有疏于打补丁的比例 q_r ~ Beta(1,3)，主机以 q_r 的概率疏于管理；
+              每个网络里每个 CVE 以 0.35 的概率"在本网络配置下可利用"（同网络主机共享）；
+              候选为真 ⇔ CVE 可利用 且（疏于管理的主机以 0.6、其余以 0.005 的概率）。基率约 5%（S1 是 10%）。
+              防守方的见证信号：已扫描的同网络主机上同一 CVE 是否证实、同角色已扫描主机的证实率、资产清单的有噪声"补丁过期"标记。
+    文档漂移：按服务端点成片地漂。40% 的真实可达端点整个不进文档（影子规则，只能靠 C 补回）；
+              40% 的端点在文档里被多写成对 1–3 个安全区开放（40% 的概率同时对外网开放），实际不通（D 里的假事实）。
+  观测模型、CRC、风险目标都与 S2b 相同（随机缺口 v=0.6，ε=0.1，α=0.1）。
+
+和 S2b 的两处不同（都写在结果里）
+  1. 打分器多了一个"见证 GBDT"（事实级特征 + 见证特征）；S2b 的事实级 GBDT 和模板基线保留作对照。
+  2. 阈值改为按事实类别取分位数（同一个放行比例 f 在每类里各取一个阈值，路径仍一维单调，CRC 保证不变）。
+     原因：S2b 的单一全局阈值在这个场景里让上界几乎退化成全放行（第一轮结果：三种打分器 C 放行比例都在 0.5 以上）。
+  3. 校准集里 CRC 份占 60%（S2b 70%），多报检查份大一些。
+
+文件
+  config/bench_v1.yaml     场景参数、网络数、网格、ε
+  lib_bench.py             压力场景（StressPrepared）、见证特征、可指定特征的 GBDT、按类别的阈值
+  step1_train.py           训练网络建表、训练三种打分器（约 2 分钟）
+  step1b_class_grids.py    按类别的阈值网格
+  step2_grid.py            校准、测试网络上沿网格求 G_up / G_low（25/50 台约 6 分钟；100 台约 70 分钟）
+  step3_crc.py             CRC 校准、与基线对比、表 A–D、图 B1–B3
+  step4_budget.py          核实预算曲线（5 种策略）、表 E、图 B4
+
+运行（项目根目录下）
+  OMP_NUM_THREADS=2 PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S3bench/step1_train.py --workers 6
+  PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S3bench/step1b_class_grids.py
+  OMP_NUM_THREADS=1 PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S3bench/step2_grid.py --workers 6 --tiers 25 50
+  OMP_NUM_THREADS=1 PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S3bench/step2_grid.py --workers 5 --tiers 100
+  PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S3bench/step3_crc.py
+  OMP_NUM_THREADS=1 PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S3bench/step4_budget.py --workers 4 --tiers 25 50
+  OMP_NUM_THREADS=1 PYTHONHASHSEED=0 "/home/hongyi/下载/.venv/bin/python" -B -u S3bench/step4_budget.py --workers 6 --tiers 100
+  只重画图 B4 / 表 E：加 --plot-only（注意 step3 会重写 all_tables.md，要在 step4 之前跑）
+
+输出（generate_network/s3bench/）
+  tables/train/  models/（scorers.pkl、grids_cls.json、train_summary.json）  grid/  scored/
+  results/crc_results.json、method_rows.jsonl、budget_rows_*.jsonl
+  results/tables/  tableA_stress.csv、tableB_host.csv、tableB_host_pooled.csv、tableC_term.csv、tableD_calibration.csv、
+                   tableE_budget.csv、all_tables.md（全部表）
+  figures/  figB1_scorers、figB2_coverage、figB3_intervals、figB4_budget（PNG、PDF，英文标签），fig_data_*.json
+
+核实策略（step4）
+  random / uncertainty / gap_focused（S2b 图 7）/ voi_frontier（每个检查点重算区间，只在区间前沿上挑）/
+  voi_lookahead（一步前瞻：对前沿排前 8 的事实算 p·宽度(证实)+(1−p)·宽度(证伪)，只在前 20 条上做；只在 ≤50 台上跑，太慢）
+
+已知限制
+  1. 主机级结果是"全有或全无"：一旦拿下入口，横向移动几乎拿下全部主机，所以区间宽度在单个网络上多为 0 或接近 1。
+  2. 可达事实在 S1 里由安全区策略决定，任何打分器（包括模板基线）都能近乎完美地分出影子规则和过期文档（AUROC≈1）；
+     要压可达打分器，需要主机级的例外规则漂移（没做）。
+  3. 多报检查（ε2=0.1）在所有档都标为"无信息"：主机级多报本来就大（全有或全无），不是检查份太小的问题。
+  4. 一步前瞻几乎没有比前沿启发式多出收益：单条事实很少单独改变主机级区间（多条冗余路径），这是短视价值的典型失效。

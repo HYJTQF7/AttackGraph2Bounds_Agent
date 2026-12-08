@@ -1,0 +1,48 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d5" for="edge" attr.name="is_new_in_phase" attr.type="boolean" />
+  <key id="d4" for="node" attr.name="sample_log" attr.type="string" />
+  <key id="d3" for="node" attr.name="display_fact" attr.type="string" />
+  <key id="d2" for="node" attr.name="is_new_in_phase" attr.type="boolean" />
+  <key id="d1" for="node" attr.name="dtype" attr.type="string" />
+  <key id="d0" for="node" attr.name="fact" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="3">
+      <data key="d0">attackerLocated(attacker_0)</data>
+      <data key="d1">LEAF</data>
+      <data key="d2">False</data>
+      <data key="d3">attackerLocated(attacker_0)</data>
+      <data key="d4" />
+    </node>
+    <node id="24">
+      <data key="d0">netAccess(ip_91_189_91_39,tcp,80)</data>
+      <data key="d1">OR</data>
+      <data key="d2">True</data>
+      <data key="d3">netAccess(ip_91_189_91_39,tcp,80)</data>
+      <data key="d4" />
+    </node>
+    <node id="25">
+      <data key="d0">hacl(attacker_0,ip_91_189_91_39,tcp,80)</data>
+      <data key="d1">LEAF</data>
+      <data key="d2">True</data>
+      <data key="d3">hacl(attacker_0,ip_91_189_91_39,tcp,80)</data>
+      <data key="d4">L01</data>
+    </node>
+    <node id="23">
+      <data key="d0">direct network access</data>
+      <data key="d1">AND</data>
+      <data key="d2">True</data>
+      <data key="d3">direct network access</data>
+      <data key="d4" />
+    </node>
+    <edge source="3" target="23">
+      <data key="d5">True</data>
+    </edge>
+    <edge source="25" target="23">
+      <data key="d5">True</data>
+    </edge>
+    <edge source="23" target="24">
+      <data key="d5">True</data>
+    </edge>
+  </graph>
+</graphml>

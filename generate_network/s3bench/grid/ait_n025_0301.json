@@ -1,0 +1,3130 @@
+{
+ "id": "ait_n025_0301",
+ "template": "ait",
+ "tier": 25,
+ "split": "test",
+ "n_hosts": 25,
+ "n_targets": 1,
+ "path": "/home/hongyi/桌面/Incremental_AttackGraph_Hypergame/generate_network/fitted/networks/ait/n025/ait_n025_0301",
+ "stress": {
+  "vul_true_new": 32,
+  "vul_true_s1": 78,
+  "vul_candidates": 709,
+  "neglected_hosts": 8,
+  "n_hosts": 25,
+  "shadow_endpoints": 34,
+  "stale_endpoints": 29,
+  "doc_false_hacl": 139,
+  "true_hacl_undocumented": 849,
+  "true_hacl": 1915
+ },
+ "hidden": {
+  "D": 553,
+  "C": 1043,
+  "true_D": 414,
+  "true_C": 345
+ },
+ "truth": {
+  "external": {
+   "hosts": 23,
+   "targets": 0,
+   "terms": 273
+  },
+  "internal_foothold": {
+   "hosts": 23,
+   "targets": 0,
+   "terms": 253
+  }
+ },
+ "observed": {
+  "n_D": 0,
+  "n_C": 0,
+  "true_D": 0,
+  "true_C": 0,
+  "scenarios": {
+   "external": {
+    "hosts": 15,
+    "missed": 8,
+    "excess": 0,
+    "targets": 0,
+    "target_missed": 0,
+    "target_excess": 0,
+    "terms": 225,
+    "terms_missed": 48,
+    "terms_excess": 0
+   },
+   "internal_foothold": {
+    "hosts": 0,
+    "missed": 23,
+    "excess": 0,
+    "targets": 0,
+    "target_missed": 0,
+    "target_excess": 0,
+    "terms": 100,
+    "terms_missed": 153,
+    "terms_excess": 0
+   }
+  }
+ },
+ "documented": {
+  "n_D": 553,
+  "n_C": 0,
+  "true_D": 414,
+  "true_C": 0,
+  "scenarios": {
+   "external": {
+    "hosts": 23,
+    "missed": 0,
+    "excess": 0,
+    "targets": 0,
+    "target_missed": 0,
+    "target_excess": 0,
+    "terms": 258,
+    "terms_missed": 15,
+    "terms_excess": 0
+   },
+   "internal_foothold": {
+    "hosts": 0,
+    "missed": 23,
+    "excess": 0,
+    "targets": 0,
+    "target_missed": 0,
+    "target_excess": 0,
+    "terms": 149,
+    "terms_missed": 104,
+    "terms_excess": 0
+   }
+  }
+ },
+ "allow_all": {
+  "n_D": 553,
+  "n_C": 1043,
+  "true_D": 414,
+  "true_C": 345,
+  "scenarios": {
+   "external": {
+    "hosts": 24,
+    "missed": 0,
+    "excess": 1,
+    "targets": 0,
+    "target_missed": 0,
+    "target_excess": 0,
+    "terms": 771,
+    "terms_missed": 0,
+    "terms_excess": 498
+   },
+   "internal_foothold": {
+    "hosts": 24,
+    "missed": 0,
+    "excess": 1,
+    "targets": 0,
+    "target_missed": 0,
+    "target_excess": 0,
+    "terms": 751,
+    "terms_missed": 0,
+    "terms_excess": 498
+   }
+  }
+ },
+ "scorers": {
+  "gbdt_witness": {
+   "upper": [
+    {
+     "fraction": 0.0,
+     "tau": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 553,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "fraction": 0.01,
+     "tau": {
+      "hacl": 0.9999994294857815,
+      "vulExists": 0.6086899487208821
+     },
+     "n_D": 553,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "fraction": 0.02,
+     "tau": {
+      "hacl": 0.9999993550303526,
+      "vulExists": 0.5437256732749731
+     },
+     "n_D": 553,
+     "n_C": 2,
+     "true_D": 414,
+     "true_C": 1,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 260,
+       "terms_missed": 14,
+       "terms_excess": 1
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 151,
+       "terms_missed": 103,
+       "terms_excess": 1
+      }
+     }
+    },
+    {
+     "fraction": 0.05,
+     "tau": {
+      "hacl": 0.9999991005613321,
+      "vulExists": 0.38420784786239937
+     },
+     "n_D": 553,
+     "n_C": 8,
+     "true_D": 414,
+     "true_C": 7,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 261,
+       "terms_missed": 13,
+       "terms_excess": 1
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 153,
+       "terms_missed": 101,
+       "terms_excess": 1
+      }
+     }
+    },
+    {
+     "fraction": 0.1,
+     "tau": {
+      "hacl": 0.9999985338093341,
+      "vulExists": 0.15177082742860873
+     },
+     "n_D": 553,
+     "n_C": 32,
+     "true_D": 414,
+     "true_C": 27,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 269,
+       "terms_missed": 12,
+       "terms_excess": 8
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 160,
+       "terms_missed": 98,
+       "terms_excess": 5
+      }
+     }
+    },
+    {
+     "fraction": 0.15,
+     "tau": {
+      "hacl": 0.9999979106484966,
+      "vulExists": 0.07266740804724263
+     },
+     "n_D": 553,
+     "n_C": 65,
+     "true_D": 414,
+     "true_C": 48,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 286,
+       "terms_missed": 10,
+       "terms_excess": 23
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 266,
+       "terms_missed": 10,
+       "terms_excess": 23
+      }
+     }
+    },
+    {
+     "fraction": 0.2,
+     "tau": {
+      "hacl": 0.9999971070641271,
+      "vulExists": 0.04182282540263048
+     },
+     "n_D": 553,
+     "n_C": 111,
+     "true_D": 414,
+     "true_C": 80,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 310,
+       "terms_missed": 6,
+       "terms_excess": 43
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 290,
+       "terms_missed": 6,
+       "terms_excess": 43
+      }
+     }
+    },
+    {
+     "fraction": 0.25,
+     "tau": {
+      "hacl": 0.9999956918222366,
+      "vulExists": 0.02439193643105067
+     },
+     "n_D": 553,
+     "n_C": 180,
+     "true_D": 414,
+     "true_C": 137,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 326,
+       "terms_missed": 3,
+       "terms_excess": 56
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 306,
+       "terms_missed": 3,
+       "terms_excess": 56
+      }
+     }
+    },
+    {
+     "fraction": 0.3,
+     "tau": {
+      "hacl": 0.999992123503822,
+      "vulExists": 0.015239876464844624
+     },
+     "n_D": 553,
+     "n_C": 260,
+     "true_D": 414,
+     "true_C": 179,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 370,
+       "terms_missed": 2,
+       "terms_excess": 99
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 346,
+       "terms_missed": 2,
+       "terms_excess": 95
+      }
+     }
+    },
+    {
+     "fraction": 0.4,
+     "tau": {
+      "hacl": 0.0033478370775193713,
+      "vulExists": 0.0066310656690904395
+     },
+     "n_D": 553,
+     "n_C": 547,
+     "true_D": 414,
+     "true_C": 341,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 444,
+       "terms_missed": 2,
+       "terms_excess": 173
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 420,
+       "terms_missed": 2,
+       "terms_excess": 169
+      }
+     }
+    },
+    {
+     "fraction": 0.5,
+     "tau": {
+      "hacl": 0.0010358890071664238,
+      "vulExists": 0.003364671986663775
+     },
+     "n_D": 553,
+     "n_C": 731,
+     "true_D": 414,
+     "true_C": 344,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 519,
+       "terms_missed": 1,
+       "terms_excess": 247
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 495,
+       "terms_missed": 1,
+       "terms_excess": 243
+      }
+     }
+    },
+    {
+     "fraction": 0.6,
+     "tau": {
+      "hacl": 0.000589460270111883,
+      "vulExists": 0.001723753579462692
+     },
+     "n_D": 553,
+     "n_C": 839,
+     "true_D": 414,
+     "true_C": 344,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 588,
+       "terms_missed": 1,
+       "terms_excess": 316
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 564,
+       "terms_missed": 1,
+       "terms_excess": 312
+      }
+     }
+    },
+    {
+     "fraction": 0.7,
+     "tau": {
+      "hacl": 0.0004009233671733493,
+      "vulExists": 0.0008195511543975842
+     },
+     "n_D": 553,
+     "n_C": 989,
+     "true_D": 414,
+     "true_C": 345,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 730,
+       "terms_missed": 0,
+       "terms_excess": 457
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 706,
+       "terms_missed": 0,
+       "terms_excess": 453
+      }
+     }
+    },
+    {
+     "fraction": 0.85,
+     "tau": {
+      "hacl": 0.0002589308172326715,
+      "vulExists": 0.00021916391269634784
+     },
+     "n_D": 553,
+     "n_C": 1028,
+     "true_D": 414,
+     "true_C": 345,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 762,
+       "terms_missed": 0,
+       "terms_excess": 489
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 738,
+       "terms_missed": 0,
+       "terms_excess": 485
+      }
+     }
+    },
+    {
+     "fraction": 1.0,
+     "tau": {
+      "hacl": "-inf",
+      "vulExists": "-inf"
+     },
+     "n_D": 553,
+     "n_C": 1043,
+     "true_D": 414,
+     "true_C": 345,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 771,
+       "terms_missed": 0,
+       "terms_excess": 498
+      },
+      "internal_foothold": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 751,
+       "terms_missed": 0,
+       "terms_excess": 498
+      }
+     }
+    }
+   ],
+   "lower": [
+    {
+     "lambda": 0.0,
+     "tau_D": {
+      "hacl": "inf",
+      "networkServiceInfo": "inf"
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 0,
+     "n_C": 0,
+     "true_D": 0,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 15,
+       "missed": 8,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 225,
+       "terms_missed": 48,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 100,
+       "terms_missed": 153,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.3,
+     "tau_D": {
+      "hacl": 0.9999980718837307,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 100,
+     "n_C": 0,
+     "true_D": 100,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 254,
+       "terms_missed": 19,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 132,
+       "terms_missed": 121,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.5,
+     "tau_D": {
+      "hacl": 0.9999958309817816,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 169,
+     "n_C": 0,
+     "true_D": 169,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 140,
+       "terms_missed": 113,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.7,
+     "tau_D": {
+      "hacl": 0.9999700316064817,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 342,
+     "n_C": 0,
+     "true_D": 342,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.8,
+     "tau_D": {
+      "hacl": 0.000653169087872472,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 518,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.9,
+     "tau_D": {
+      "hacl": 0.00020624152492709704,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 547,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.95,
+     "tau_D": {
+      "hacl": 0.00011476227119256361,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 552,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 1.0,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 553,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 1.005,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": 0.9999994791239859,
+      "vulExists": 0.6522640230570995
+     },
+     "n_D": 553,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 1.01,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": 0.9999994294857815,
+      "vulExists": 0.6086899487208821
+     },
+     "n_D": 553,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 1.02,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": 0.9999993550303526,
+      "vulExists": 0.5437256732749731
+     },
+     "n_D": 553,
+     "n_C": 2,
+     "true_D": 414,
+     "true_C": 1,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 260,
+       "terms_missed": 14,
+       "terms_excess": 1
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 151,
+       "terms_missed": 103,
+       "terms_excess": 1
+      }
+     }
+    },
+    {
+     "lambda": 1.05,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": 0.9999991005613321,
+      "vulExists": 0.38420784786239937
+     },
+     "n_D": 553,
+     "n_C": 8,
+     "true_D": 414,
+     "true_C": 7,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 261,
+       "terms_missed": 13,
+       "terms_excess": 1
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 153,
+       "terms_missed": 101,
+       "terms_excess": 1
+      }
+     }
+    }
+   ]
+  },
+  "gbdt_fact": {
+   "upper": [
+    {
+     "fraction": 0.0,
+     "tau": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 553,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "fraction": 0.01,
+     "tau": {
+      "hacl": 0.9999996916444902,
+      "vulExists": 0.17997517559143722
+     },
+     "n_D": 553,
+     "n_C": 3,
+     "true_D": 414,
+     "true_C": 2,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 259,
+       "terms_missed": 15,
+       "terms_excess": 1
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 151,
+       "terms_missed": 103,
+       "terms_excess": 1
+      }
+     }
+    },
+    {
+     "fraction": 0.02,
+     "tau": {
+      "hacl": 0.9999996244470144,
+      "vulExists": 0.13372768423820547
+     },
+     "n_D": 553,
+     "n_C": 10,
+     "true_D": 414,
+     "true_C": 5,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 269,
+       "terms_missed": 12,
+       "terms_excess": 8
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 249,
+       "terms_missed": 12,
+       "terms_excess": 8
+      }
+     }
+    },
+    {
+     "fraction": 0.05,
+     "tau": {
+      "hacl": 0.9999994238473282,
+      "vulExists": 0.09762792512279606
+     },
+     "n_D": 553,
+     "n_C": 58,
+     "true_D": 414,
+     "true_C": 16,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 315,
+       "terms_missed": 4,
+       "terms_excess": 46
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 295,
+       "terms_missed": 4,
+       "terms_excess": 46
+      }
+     }
+    },
+    {
+     "fraction": 0.1,
+     "tau": {
+      "hacl": 0.9999990962897984,
+      "vulExists": 0.07602325427502142
+     },
+     "n_D": 553,
+     "n_C": 152,
+     "true_D": 414,
+     "true_C": 40,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 391,
+       "terms_missed": 3,
+       "terms_excess": 121
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 367,
+       "terms_missed": 3,
+       "terms_excess": 117
+      }
+     }
+    },
+    {
+     "fraction": 0.15,
+     "tau": {
+      "hacl": 0.9999986612133966,
+      "vulExists": 0.06866960591045436
+     },
+     "n_D": 553,
+     "n_C": 199,
+     "true_D": 414,
+     "true_C": 70,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 415,
+       "terms_missed": 1,
+       "terms_excess": 143
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 391,
+       "terms_missed": 1,
+       "terms_excess": 139
+      }
+     }
+    },
+    {
+     "fraction": 0.2,
+     "tau": {
+      "hacl": 0.9999981623056424,
+      "vulExists": 0.06610554597255718
+     },
+     "n_D": 553,
+     "n_C": 258,
+     "true_D": 414,
+     "true_C": 90,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 454,
+       "terms_missed": 1,
+       "terms_excess": 182
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 430,
+       "terms_missed": 1,
+       "terms_excess": 178
+      }
+     }
+    },
+    {
+     "fraction": 0.25,
+     "tau": {
+      "hacl": 0.9999973805790563,
+      "vulExists": 0.06283409397273156
+     },
+     "n_D": 553,
+     "n_C": 282,
+     "true_D": 414,
+     "true_C": 113,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 455,
+       "terms_missed": 1,
+       "terms_excess": 183
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 431,
+       "terms_missed": 1,
+       "terms_excess": 179
+      }
+     }
+    },
+    {
+     "fraction": 0.3,
+     "tau": {
+      "hacl": 0.999995298546905,
+      "vulExists": 0.061320518956630314
+     },
+     "n_D": 553,
+     "n_C": 332,
+     "true_D": 414,
+     "true_C": 163,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 455,
+       "terms_missed": 1,
+       "terms_excess": 183
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 431,
+       "terms_missed": 1,
+       "terms_excess": 179
+      }
+     }
+    },
+    {
+     "fraction": 0.4,
+     "tau": {
+      "hacl": 0.0034704472002296946,
+      "vulExists": 0.05317315454405255
+     },
+     "n_D": 553,
+     "n_C": 602,
+     "true_D": 414,
+     "true_C": 342,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 513,
+       "terms_missed": 1,
+       "terms_excess": 241
+      },
+      "internal_foothold": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 493,
+       "terms_missed": 1,
+       "terms_excess": 241
+      }
+     }
+    },
+    {
+     "fraction": 0.5,
+     "tau": {
+      "hacl": 0.0010532979197825057,
+      "vulExists": 0.04879406011619099
+     },
+     "n_D": 553,
+     "n_C": 730,
+     "true_D": 414,
+     "true_C": 344,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 517,
+       "terms_missed": 1,
+       "terms_excess": 245
+      },
+      "internal_foothold": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 497,
+       "terms_missed": 1,
+       "terms_excess": 245
+      }
+     }
+    },
+    {
+     "fraction": 0.6,
+     "tau": {
+      "hacl": 0.0005787604639083208,
+      "vulExists": 0.04444464438313857
+     },
+     "n_D": 553,
+     "n_C": 769,
+     "true_D": 414,
+     "true_C": 344,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 520,
+       "terms_missed": 1,
+       "terms_excess": 248
+      },
+      "internal_foothold": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 500,
+       "terms_missed": 1,
+       "terms_excess": 248
+      }
+     }
+    },
+    {
+     "fraction": 0.7,
+     "tau": {
+      "hacl": 0.0004000136177583009,
+      "vulExists": 0.0360163226345352
+     },
+     "n_D": 553,
+     "n_C": 856,
+     "true_D": 414,
+     "true_C": 344,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 591,
+       "terms_missed": 1,
+       "terms_excess": 319
+      },
+      "internal_foothold": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 571,
+       "terms_missed": 1,
+       "terms_excess": 319
+      }
+     }
+    },
+    {
+     "fraction": 0.85,
+     "tau": {
+      "hacl": 0.0002550223088472376,
+      "vulExists": 0.02405038000132453
+     },
+     "n_D": 553,
+     "n_C": 900,
+     "true_D": 414,
+     "true_C": 344,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 629,
+       "terms_missed": 1,
+       "terms_excess": 357
+      },
+      "internal_foothold": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 609,
+       "terms_missed": 1,
+       "terms_excess": 357
+      }
+     }
+    },
+    {
+     "fraction": 1.0,
+     "tau": {
+      "hacl": "-inf",
+      "vulExists": "-inf"
+     },
+     "n_D": 553,
+     "n_C": 1043,
+     "true_D": 414,
+     "true_C": 345,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 771,
+       "terms_missed": 0,
+       "terms_excess": 498
+      },
+      "internal_foothold": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 751,
+       "terms_missed": 0,
+       "terms_excess": 498
+      }
+     }
+    }
+   ],
+   "lower": [
+    {
+     "lambda": 0.0,
+     "tau_D": {
+      "hacl": "inf",
+      "networkServiceInfo": "inf"
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 0,
+     "n_C": 0,
+     "true_D": 0,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 15,
+       "missed": 8,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 225,
+       "terms_missed": 48,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 100,
+       "terms_missed": 153,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.3,
+     "tau_D": {
+      "hacl": 0.9999988684516143,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 109,
+     "n_C": 0,
+     "true_D": 109,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 254,
+       "terms_missed": 19,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 131,
+       "terms_missed": 122,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.5,
+     "tau_D": {
+      "hacl": 0.999997623278537,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 168,
+     "n_C": 0,
+     "true_D": 168,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 140,
+       "terms_missed": 113,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.7,
+     "tau_D": {
+      "hacl": 0.999978180441152,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 343,
+     "n_C": 0,
+     "true_D": 343,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.8,
+     "tau_D": {
+      "hacl": 0.0006591361687224238,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 521,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.9,
+     "tau_D": {
+      "hacl": 0.00020980462310226113,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 552,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.95,
+     "tau_D": {
+      "hacl": 0.0001215732907472183,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 553,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 1.0,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 553,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 1.005,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": 0.9999997279945751,
+      "vulExists": 0.22426144185201563
+     },
+     "n_D": 553,
+     "n_C": 1,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 259,
+       "terms_missed": 15,
+       "terms_excess": 1
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 150,
+       "terms_missed": 104,
+       "terms_excess": 1
+      }
+     }
+    },
+    {
+     "lambda": 1.01,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": 0.9999996916444902,
+      "vulExists": 0.17997517559143722
+     },
+     "n_D": 553,
+     "n_C": 3,
+     "true_D": 414,
+     "true_C": 2,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 259,
+       "terms_missed": 15,
+       "terms_excess": 1
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 151,
+       "terms_missed": 103,
+       "terms_excess": 1
+      }
+     }
+    },
+    {
+     "lambda": 1.02,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": 0.9999996244470144,
+      "vulExists": 0.13372768423820547
+     },
+     "n_D": 553,
+     "n_C": 10,
+     "true_D": 414,
+     "true_C": 5,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 269,
+       "terms_missed": 12,
+       "terms_excess": 8
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 249,
+       "terms_missed": 12,
+       "terms_excess": 8
+      }
+     }
+    },
+    {
+     "lambda": 1.05,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": 0.9999994238473282,
+      "vulExists": 0.09762792512279606
+     },
+     "n_D": 553,
+     "n_C": 58,
+     "true_D": 414,
+     "true_C": 16,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 315,
+       "terms_missed": 4,
+       "terms_excess": 46
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 295,
+       "terms_missed": 4,
+       "terms_excess": 46
+      }
+     }
+    }
+   ]
+  },
+  "template": {
+   "upper": [
+    {
+     "fraction": 0.0,
+     "tau": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 553,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "fraction": 0.01,
+     "tau": {
+      "hacl": 0.9998607577874831,
+      "vulExists": 0.13276896317765785
+     },
+     "n_D": 553,
+     "n_C": 11,
+     "true_D": 414,
+     "true_C": 2,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 274,
+       "terms_missed": 11,
+       "terms_excess": 12
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 254,
+       "terms_missed": 11,
+       "terms_excess": 12
+      }
+     }
+    },
+    {
+     "fraction": 0.02,
+     "tau": {
+      "hacl": 0.999807672159942,
+      "vulExists": 0.1118780354841907
+     },
+     "n_D": 553,
+     "n_C": 18,
+     "true_D": 414,
+     "true_C": 4,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 284,
+       "terms_missed": 9,
+       "terms_excess": 20
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 264,
+       "terms_missed": 9,
+       "terms_excess": 20
+      }
+     }
+    },
+    {
+     "fraction": 0.05,
+     "tau": {
+      "hacl": 0.9997856079616488,
+      "vulExists": 0.09192469107487032
+     },
+     "n_D": 553,
+     "n_C": 31,
+     "true_D": 414,
+     "true_C": 4,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 303,
+       "terms_missed": 9,
+       "terms_excess": 39
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 279,
+       "terms_missed": 9,
+       "terms_excess": 35
+      }
+     }
+    },
+    {
+     "fraction": 0.1,
+     "tau": {
+      "hacl": 0.9994607127007281,
+      "vulExists": 0.07803835801213178
+     },
+     "n_D": 553,
+     "n_C": 74,
+     "true_D": 414,
+     "true_C": 6,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 344,
+       "terms_missed": 9,
+       "terms_excess": 80
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 320,
+       "terms_missed": 9,
+       "terms_excess": 76
+      }
+     }
+    },
+    {
+     "fraction": 0.15,
+     "tau": {
+      "hacl": 0.9992601823993492,
+      "vulExists": 0.07238928621114908
+     },
+     "n_D": 553,
+     "n_C": 116,
+     "true_D": 414,
+     "true_C": 6,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 388,
+       "terms_missed": 9,
+       "terms_excess": 124
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 364,
+       "terms_missed": 9,
+       "terms_excess": 120
+      }
+     }
+    },
+    {
+     "fraction": 0.2,
+     "tau": {
+      "hacl": 0.9991815221242647,
+      "vulExists": 0.06643918963171876
+     },
+     "n_D": 553,
+     "n_C": 126,
+     "true_D": 414,
+     "true_C": 6,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 398,
+       "terms_missed": 9,
+       "terms_excess": 134
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 374,
+       "terms_missed": 9,
+       "terms_excess": 130
+      }
+     }
+    },
+    {
+     "fraction": 0.25,
+     "tau": {
+      "hacl": 0.9988037631046947,
+      "vulExists": 0.06247415567750144
+     },
+     "n_D": 553,
+     "n_C": 199,
+     "true_D": 414,
+     "true_C": 6,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 472,
+       "terms_missed": 9,
+       "terms_excess": 208
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 448,
+       "terms_missed": 9,
+       "terms_excess": 204
+      }
+     }
+    },
+    {
+     "fraction": 0.3,
+     "tau": {
+      "hacl": 0.9976875586486718,
+      "vulExists": 0.05936605170580054
+     },
+     "n_D": 553,
+     "n_C": 248,
+     "true_D": 414,
+     "true_C": 52,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 475,
+       "terms_missed": 9,
+       "terms_excess": 211
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 451,
+       "terms_missed": 9,
+       "terms_excess": 207
+      }
+     }
+    },
+    {
+     "fraction": 0.4,
+     "tau": {
+      "hacl": 0.007758987837163796,
+      "vulExists": 0.05314997596694537
+     },
+     "n_D": 553,
+     "n_C": 652,
+     "true_D": 414,
+     "true_C": 337,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 542,
+       "terms_missed": 7,
+       "terms_excess": 276
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 518,
+       "terms_missed": 7,
+       "terms_excess": 272
+      }
+     }
+    },
+    {
+     "fraction": 0.5,
+     "tau": {
+      "hacl": 0.002206735676586421,
+      "vulExists": 0.04807315622839357
+     },
+     "n_D": 553,
+     "n_C": 857,
+     "true_D": 414,
+     "true_C": 340,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 586,
+       "terms_missed": 5,
+       "terms_excess": 318
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 562,
+       "terms_missed": 5,
+       "terms_excess": 314
+      }
+     }
+    },
+    {
+     "fraction": 0.6,
+     "tau": {
+      "hacl": 0.0010510531844708437,
+      "vulExists": 0.04361230779388289
+     },
+     "n_D": 553,
+     "n_C": 889,
+     "true_D": 414,
+     "true_C": 340,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 614,
+       "terms_missed": 5,
+       "terms_excess": 346
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 590,
+       "terms_missed": 5,
+       "terms_excess": 342
+      }
+     }
+    },
+    {
+     "fraction": 0.7,
+     "tau": {
+      "hacl": 0.0006746743294992922,
+      "vulExists": 0.03867267909754633
+     },
+     "n_D": 553,
+     "n_C": 958,
+     "true_D": 414,
+     "true_C": 340,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 685,
+       "terms_missed": 5,
+       "terms_excess": 417
+      },
+      "internal_foothold": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 665,
+       "terms_missed": 5,
+       "terms_excess": 417
+      }
+     }
+    },
+    {
+     "fraction": 0.85,
+     "tau": {
+      "hacl": 0.0003837964580389376,
+      "vulExists": 0.029223818585249795
+     },
+     "n_D": 553,
+     "n_C": 1000,
+     "true_D": 414,
+     "true_C": 340,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 727,
+       "terms_missed": 5,
+       "terms_excess": 459
+      },
+      "internal_foothold": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 707,
+       "terms_missed": 5,
+       "terms_excess": 459
+      }
+     }
+    },
+    {
+     "fraction": 1.0,
+     "tau": {
+      "hacl": "-inf",
+      "vulExists": "-inf"
+     },
+     "n_D": 553,
+     "n_C": 1043,
+     "true_D": 414,
+     "true_C": 345,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 771,
+       "terms_missed": 0,
+       "terms_excess": 498
+      },
+      "internal_foothold": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 751,
+       "terms_missed": 0,
+       "terms_excess": 498
+      }
+     }
+    }
+   ],
+   "lower": [
+    {
+     "lambda": 0.0,
+     "tau_D": {
+      "hacl": "inf",
+      "networkServiceInfo": "inf"
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 0,
+     "n_C": 0,
+     "true_D": 0,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 15,
+       "missed": 8,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 225,
+       "terms_missed": 48,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 100,
+       "terms_missed": 153,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.3,
+     "tau_D": {
+      "hacl": 0.9997962559970041,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 44,
+     "n_C": 0,
+     "true_D": 44,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 254,
+       "terms_missed": 19,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 127,
+       "terms_missed": 126,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.5,
+     "tau_D": {
+      "hacl": 0.9995031723579112,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 65,
+     "n_C": 0,
+     "true_D": 65,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 254,
+       "terms_missed": 19,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 130,
+       "terms_missed": 123,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.7,
+     "tau_D": {
+      "hacl": 0.9944901750316533,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 361,
+     "n_C": 0,
+     "true_D": 361,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.8,
+     "tau_D": {
+      "hacl": 0.003164813173372927,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 544,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.9,
+     "tau_D": {
+      "hacl": 0.0010121878775958618,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 553,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 0.95,
+     "tau_D": {
+      "hacl": 0.0005151367541848453,
+      "networkServiceInfo": 1.0
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 553,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 1.0,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": "inf",
+      "vulExists": "inf"
+     },
+     "n_D": 553,
+     "n_C": 0,
+     "true_D": 414,
+     "true_C": 0,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 258,
+       "terms_missed": 15,
+       "terms_excess": 0
+      },
+      "internal_foothold": {
+       "hosts": 0,
+       "missed": 23,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 149,
+       "terms_missed": 104,
+       "terms_excess": 0
+      }
+     }
+    },
+    {
+     "lambda": 1.005,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": 0.999949967800771,
+      "vulExists": 0.155844895570923
+     },
+     "n_D": 553,
+     "n_C": 3,
+     "true_D": 414,
+     "true_C": 1,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 264,
+       "terms_missed": 12,
+       "terms_excess": 3
+      },
+      "internal_foothold": {
+       "hosts": 1,
+       "missed": 22,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 171,
+       "terms_missed": 85,
+       "terms_excess": 3
+      }
+     }
+    },
+    {
+     "lambda": 1.01,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": 0.9998607577874831,
+      "vulExists": 0.13276896317765785
+     },
+     "n_D": 553,
+     "n_C": 11,
+     "true_D": 414,
+     "true_C": 2,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 274,
+       "terms_missed": 11,
+       "terms_excess": 12
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 254,
+       "terms_missed": 11,
+       "terms_excess": 12
+      }
+     }
+    },
+    {
+     "lambda": 1.02,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": 0.999807672159942,
+      "vulExists": 0.1118780354841907
+     },
+     "n_D": 553,
+     "n_C": 18,
+     "true_D": 414,
+     "true_C": 4,
+     "scenarios": {
+      "external": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 284,
+       "terms_missed": 9,
+       "terms_excess": 20
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 264,
+       "terms_missed": 9,
+       "terms_excess": 20
+      }
+     }
+    },
+    {
+     "lambda": 1.05,
+     "tau_D": {
+      "hacl": "-inf",
+      "networkServiceInfo": "-inf"
+     },
+     "tau_C": {
+      "hacl": 0.9997856079616488,
+      "vulExists": 0.09192469107487032
+     },
+     "n_D": 553,
+     "n_C": 31,
+     "true_D": 414,
+     "true_C": 4,
+     "scenarios": {
+      "external": {
+       "hosts": 24,
+       "missed": 0,
+       "excess": 1,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 303,
+       "terms_missed": 9,
+       "terms_excess": 39
+      },
+      "internal_foothold": {
+       "hosts": 23,
+       "missed": 0,
+       "excess": 0,
+       "targets": 0,
+       "target_missed": 0,
+       "target_excess": 0,
+       "terms": 279,
+       "terms_missed": 9,
+       "terms_excess": 35
+      }
+     }
+    }
+   ]
+  }
+ },
+ "n_closures": 116,
+ "seconds": 3.3
+}

@@ -1,0 +1,48 @@
+# S2a 观测模型的默认设定（v1，2026-11-28）
+# 术语与研究计划 v4 一致：T 是真值事实（S1 的 F*），O 是已证实事实，D 是有文档但没核实的事实，C 是候选的未观测事实。
+# 只看到的图 = closure(O)；按文档的图 = closure(O ∪ D)（传统 MulVAL 做法）；全放行 = closure(O ∪ D ∪ C)。
+# 这里的数值都是默认值，还没有按真实数据拟合；展示时要标"默认参数"，并配敏感性扫描（visibility_levels）。
+
+version: 1
+family: fitted                 # S1 的哪个网络族（fitted 是正式数据）
+seed: 20261128                 # 观测抽样的总种子；每个网络、每种遮挡、每个水平另行派生
+
+# 会被遮挡的事实类别；其余事实（hasAccount、competent/inCompetent、isWebServer、localFileProtection、
+# nfsExportInfo、nfsMounted、vulProperty）视为资产清单里已知且正确，直接放进 O。
+hidden_classes: [hacl, vulExists, networkServiceInfo]
+
+# 观测强度 v：0 表示什么都看不到，1 表示全部看到。default_level 用于图 1、图 3，visibility_levels 用于图 2 的扫描。
+default_level: 0.6
+visibility_levels: [0.3, 0.6, 0.9]
+
+masks:
+  # 随机缺口（MCAR）：每条真实可达事实独立地以概率 v 出现在流量日志里；每台主机独立地以概率 v 做过认证扫描。
+  random:
+    description: 随机缺口
+  # 探针覆盖缺口（MNAR，与主机相关）：每台主机以概率 v 装有探针（"亮"），其余主机"暗"。
+  # 可达事实只在目的主机亮时可能被看到（以 lit_flow_visibility 的概率）；目的是外网时由边界防火墙日志记录，视为亮。
+  # 亮的主机做过认证扫描；暗的主机没有。
+  coverage_holes:
+    description: 探针覆盖缺口
+    lit_flow_visibility: 0.9
+
+# 认证扫描的含义：扫描过的主机，真实漏洞全部进入 O，按版本匹配出来的假候选被排除；
+# 没扫描的主机，按版本匹配出来的全部候选（真的和假的）进入 C。
+# 服务事实：扫描过（或亮）的主机进入 O；其余主机按资产清单登记进入 D（S1 里资产清单与实际一致，所以这部分 D 都是真的）。
+# 可达事实的 D：按文档化防火墙规则（S1 的 rules_documented）算出的可达关系中没被看到的部分；
+#   其中"文档里有、实际没有"的误配置是假的，"文档外新增"的误配置不在 D 里，只能靠 C 补回。
+# 可达事实的 C：在已知主机和服务端点上枚举出的全部组合中，不在 O ∪ D 里的部分。
+
+# 统计用的网络：每个模板、每档从 test 划分里取前 networks_per_tier 个（按编号排序）。
+templates: [ait, attackbed]
+tiers: [25, 50, 100, 200]
+split: test
+networks_per_tier: 20
+
+# 展示用的网络：每档 1 个，取 test 划分里外部场景真实被拿下主机比例最接近该档中位数的网络。
+showcase:
+  template: ait
+  tiers: [25, 50, 100, 200]
+  figure3_tier: 50
+
+output_dir: generate_network/s2a     # 相对项目根目录

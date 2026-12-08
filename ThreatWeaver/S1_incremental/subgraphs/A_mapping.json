@@ -1,0 +1,37 @@
+{
+  "group": "A",
+  "before": "P1",
+  "after": "P2",
+  "log_ids": [
+    "L01"
+  ],
+  "context_trace": {
+    "phase": "P1",
+    "conditions": [
+      "attackerLocated(attacker_0)",
+      "hacl(attacker_0,ip_91_189_89_199,udp,123)"
+    ],
+    "rule": "direct network access",
+    "conclusions": [
+      "netAccess(ip_91_189_89_199,udp,123)"
+    ]
+  },
+  "before_nodes_edges": [
+    4,
+    3
+  ],
+  "after_nodes_edges": [
+    7,
+    6
+  ],
+  "display_aliases": {
+    "attacker_0": "attacker",
+    "intranet_server": "intranet",
+    "webserver": "web",
+    "davey_mail": "davey",
+    "morris_mail": "morris",
+    "inet-firewall": "firewall",
+    "inet-dns": "dns"
+  },
+  "sampling_note": "purposive examples of newly derived branches; not random accuracy sampling"
+}
