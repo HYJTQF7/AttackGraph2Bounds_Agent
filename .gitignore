@@ -1,24 +1,46 @@
+# ---- Python / editors / local envs
 __pycache__/
 *.py[cod]
 .cache/
-logs/
-results/
 .venv/
 .miniconda/
 .tools/
+.vscode/
+*.code-workspace
+.ipynb_checkpoints/
 
-# third-party projects
+# ---- Secrets / credentials (never commit)
+.env
+*.env
+*.key
+*.pem
+*credentials*
+
+# ---- Third-party projects (installed separately)
 CybORG-main/
 cage-challenge-2-main/
 
-# large data / outputs
+# ---- Raw / large datasets and model weights (stored outside git, see DATA.md)
 data/
 dataset/
-result/
+*.pkl
+*.pkl.gz
+*.joblib
+*.pt
+*.ckpt
 
-# editor / python / secrets
-.vscode/
-__pycache__/
-*.pyc
-.env
-*.key
+# ---- Generated outputs (networks, MulVAL results, tables, figures, logs)
+generate_network/
+result/
+results/
+logs/
+*.log
+figures/
+*.graphml
+
+# ---- Office files / generated docs (notes live outside the repo)
+*.docx
+*.pptx
+*.xlsx
+~$*
+*_pydoc.html

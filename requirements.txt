@@ -1,0 +1,16 @@
+# Paper A pipeline (S1 -> S2a -> S2b -> S3bench) and shared data_preprocessing.
+# Python 3.11+ (uses `X | None` annotations).
+# TODO(pin): versions below are placeholders; replace with the output of
+#   /home/hongyi/下载/.venv/bin/python -m pip freeze
+# for exactly these packages, so results are reproducible.
+numpy
+pandas
+scikit-learn
+matplotlib
+networkx
+PyYAML
+tqdm
+
+# Non-Python requirements
+# - MulVAL (git submodule MulVAL/upstream, commit 07d279f) built into .tools/mulval-runtime
+#   by `python MulVAL/setup_runtime.py` (needs gcc/g++, XSB, Java; see MulVAL/source_info.json).
