@@ -1,0 +1,44 @@
+# 训练基准（bench）生成参数。方法说明见 Methodology 文档；每个参数都写明含义。
+version: bench_v0_pilot
+master_seed: 20261214            # 总种子：每张网络、每一层的种子都由它派生（见 generate.py 的 layer_rng）
+output_dir: generate_network/bench/pilot
+networks_per_shape: 50
+hosts_per_network: 100           # 防火墙以内的主机数（不含防火墙本机）
+databases_per_network: 2         # 攻击目标：每 50 台 1 台数据库
+
+snapshots:                        # 快照日期 T 的窗口；每张网络先等概率选窗口，再在窗口内均匀抽 T
+  old: {start: '2022-01-01', end: '2023-12-31'}
+  new: {start: '2025-01-01', end: '2026-06-30'}
+os:                               # 每张网络每个角色抽一次系统大版本，同角色主机共用
+  ubuntu_share: 0.75              # Ubuntu:Debian = 3:1（W3Techs 2026-12：Ubuntu 15.2%、Debian 5.0% 的网站）
+  ubuntu: {old: [focal, jammy], new: [jammy, noble]}   # 两个版本各一半（未找到按版本的公开统计）；T 早于发布日的不可选
+  debian: {old: [bullseye], new: [bookworm]}
+
+vuln_rate:                        # r：防火墙内至少有一个可用真实 CVE（能导致获得权限）的主机比例
+  train_range: [0.20, 0.80]
+  heldout_band_width: 0.10        # r1：在 20%-80% 内随机放一个 10% 宽的区间，只用于测试（由总种子固定）
+  extremes: [0.10, 0.90]          # 另测的两端（本次初步生成不产出）
+  max_tries_per_host: 20          # 被选为"有漏洞"的主机，抽版本直到出现可用 CVE，最多试这么多次
+patch_lag:                        # 补丁滞后 k 的 B 方案（混合分布）
+  stuck_share: 0.15               # 主机级习惯："停在原版本"（所有包 k = k_max）的主机比例
+  recent: pooled_empirical        # 其余主机每个包的 k 取 AIT/CAM 拟合出的经验分布（两模板等权合并）
+generated:                        # 模拟漏洞层
+  q_range: [0.10, 0.20]           # q：带一个模拟漏洞组合的服务器比例，每张网络独立抽
+  lambda_floor: 0.30              # 组合权重的保底：P(c|s) = (1-λ)·n_c/Σn + λ/|C(s)|
+  local_programs: [sudo, polkit]
+new_software:
+  ai_share_range: [0.05, 0.15]    # 内部应用服务器装 AI 新软件的比例（每张网络抽一次）
+  web_apps: not_available         # WordPress/Nextcloud：本次没有可用的版本-漏洞数据（NVD 无法访问），初步生成不含
+accounts:                         # 账户与配置事实（取自 AIT/CAM 数据或 S1 的建模假设）
+  ssh_admin: from_ait_testbed     # 有全部服务器 SSH 账户的员工比例：随机取一个 AIT 测试床的实测比例
+  remote_employee: from_ait_testbed
+  incompetent_probability: 0.3    # 会打开恶意网页的员工比例（S1 假设 A2）
+  writable_webroot_probability: 0.3   # 网页目录可被网页服务身份改写的概率（S1 假设 A4）
+  nfs_mount_probability: 0.6
+firewall_deviation:               # 防火墙放行偏差（参数化，替代 S1 的 4 种固定误配置）
+  extra_allow_range: [0.02, 0.08] # 每台主机多出一条文档外放行的概率（每张网络抽一次）
+  missing_allow_range: [0.0, 0.04]   # 每台主机少一条应有放行的概率
+unreachable:                      # 外部攻击者打不到目标的网络比例
+  target: 0.10
+  resample_above: 0.15            # 每种形状超过 15% 时，重抽不可达网络的版本与漏洞层
+  max_resamples: 5
